@@ -1,75 +1,40 @@
-# 🎩 TicTacToe-Game
+# Paris Stroll — a calm 3D city-tour game
 
-This project is a web-based implementation of the classic **Tic-Tac-Toe** game, developed using **React**.
+Walk through a golden-hour Paris boulevard, step into cafés and shops, talk to the
+people you meet, pet cats and dogs, and take a taxi to Montmartre, a Provence village,
+Rome, Santorini or London.
 
-## ✨ Features
+## How to run
+1. Unzip the folder.
+2. Open `index.html` in a modern browser (Chrome, Edge, Firefox, Safari).
+3. You need an internet connection the first time, because the 3D library (three.js)
+   is loaded from a CDN. For fully offline use see "Offline" below.
 
-- **Interactive Gameplay**:  
-  Play against another human player in a turn-based format.
+## Controls
+- **W A S D / arrow keys** walk, **Shift** run
+- **Drag** to look around
+- **Click / tap** the ground to walk there, or a person / animal to go to them
+- **E** talk to someone nearby, **F** pet a nearby cat or dog
+- **T** (or the Taxi button) call a taxi, then pick a destination
+- **Music** button toggles the calm background music
+- **Graphics** button switches the post-processing effects off if it runs slowly
 
-- **Responsive Design**:  
-  Enjoy smooth gameplay across various device sizes.
+## What is in it
+- Paris boulevard with 22 enterable shops (hosts and guides, a tour in each), a fountain,
+  market stalls, the Seine, a bridge and the Eiffel Tower, plus endless city around you
+- Montmartre café square, Provence village, Rome piazza, Santorini cliff village, London street
+- Walking, sitting and playing people, traffic, buses, boats, scooters, a taxi with a driver
+- Eight bird species, cats and dogs in many colours, many kinds of trees (with fruit, blossom,
+  bougainvillea)
 
-- **Real-Time Updates**:  
-  The game board updates instantly with each move.
+## Offline use (optional)
+Run `get-offline-libs.sh` (Mac/Linux) or `get-offline-libs.bat` (Windows) once while online.
+It downloads the 9 three.js files into a `libs/` folder and writes `index-offline.html`
+that uses them. Then open `index-offline.html`.
 
-## 🚀 Installation
+## Files
+- `index.html` — the whole game (HTML + CSS + JavaScript, no other assets)
+- `get-offline-libs.sh` / `.bat` — optional offline setup
+- `README.md` — this file
 
-To run this project locally, follow these steps:
-
-1. **Clone the repository**:
-
-   ```bash
-   git clone https://github.com/riddhisc/TicTacToe-Game.git
-   ```
-
-2. **Navigate to the project directory**:
-
-   ```bash
-   cd TicTacToe-Game
-   ```
-
-3. **Install dependencies**:
-
-   ```bash
-   npm install
-   ```
-
-## ▶️ Usage
-
-After completing the installation steps:
-
-1. **Start the development server**:
-
-   ```bash
-   npm start
-   ```
-
-2. **Access the game**:  
-   Open your browser and go to [http://localhost:3000](http://localhost:3000) to start playing.
-
-## 🤝 Contributing
-
-Contributions are welcome! Here's how you can contribute:
-
-1. **Fork the repository**.
-2. **Create a new branch**:
-
-   ```bash
-   git checkout -b feature-name
-   ```
-
-3. **Make your changes and commit them**:
-
-   ```bash
-   git commit -m "Add new feature"
-   ```
-
-4. **Push to the branch**:
-
-   ```bash
-   git push origin feature-name
-   ```
-
-5. **Submit a pull request** detailing your changes.
-
+Built with three.js r128 (MIT licence).
