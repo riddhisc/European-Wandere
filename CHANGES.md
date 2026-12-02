@@ -1,0 +1,48 @@
+# City registry refactor
+
+Refactor only: no new cities, no new UI. All changes are in `index.html` (see `city-registry.diff`).
+
+## What changed
+
+- **`CITIES` registry** (search for `// ===== city registry =====`). One entry per place: `paris`, `mont`, `vill`, `rome`, `greece`, `london`.
+  Each entry has:
+  - `id`, `name`, `cx` (centre x), `owns(x)` (which place an x position belongs to)
+  - `spawn {x,z,heading}`, `mood` (`g` golden hour, `d` daylight, `o` overcast), `arrive` (arrival toast)
+  - `hud {neighbours(), shops()}` totals (Paris 11 / 22, others 0)
+  - `taxi {tier,label,line}` (tier 0 home, 1 near, 2 far)
+  - `routes: []` (empty for now), `enter(from, route)`, `leave(to)`
+- **`switchCity(cityId, routeId?)`** replaces `travel()` and the `DEST` table. The taxi dialog's `@id` options call it.
+  Same fade, 2.2 s teleport and double-trigger guard as before. Unknown city ids are ignored.
+- **`placeOf(x)`** now reads `owns()` from the registry (identical boundaries).
+- **`taxiMenu()`** builds the taxi dialog for the city the player is in, so every other city is offered once and the
+  home entry ("Back to the boulevard") is always there. From Paris the menu is identical to the old one.
+- **`hud()`** reads its totals from `CITIES.paris.hud` (still shows Paris totals everywhere, as before).
+- **`leave()`** clears the click target and any pet in progress.
+
+## Removed
+
+`DEST`, `travel()`, the static taxi dialog tree, and the `DEST`/`DR.d` patch-up lines.
+
+## Not changed / notes
+
+- All six places are still built once at load. Nothing is created per switch, so there was nothing to dispose;
+  hiding or lazily building whole cities would need the interleaved build code split per city first.
+- The old `if(0){// SANTORINI ...}` block was left alone.
+- Verified with a sandbox harness (stubbed three.js/DOM) comparing original and patched scripts; not played in a real browser.
+
+## Taxi routes per city
+- Every city in the registry has exactly three `routes` (`centre`, `cafe`, `scenic`). The taxi menu is built from the current city's routes plus "Go to another city…", so nothing sends you to the wrong city.
+- `pathMaker` / `startScenic` / `endRide` are a reusable waypoint follower: smooth spline, taxi and in-cab camera, driver chat at chosen points, skippable. Any route with a `path` list uses it.
+- Route points are checked at load (`checkRoutes`): three routes per city, all inside their own city.
+
+## New York
+- New city in the registry (`newyork`, x = -16000): a Midtown avenue at golden hour with brownstones and stoops, brick apartments with fire escapes and water towers, a skyline, crosswalks, working traffic lights, yellow cabs and a bus, a hot dog cart, newsstand, subway entrance, steam vent, string lights and neon.
+- Six enterable shops (coffee, bodega, pizza, deli, bagels, records) reuse the Paris shop/tour code (`themed` and `startTour` now take a shop's own `th` and `ox`), ten neighbours, six pets.
+- HUD counters are per city (`hudFor`): Paris and New York show their own totals, other cities show Paris's dimmed. Each city can define an `ending`; New York's is the Empire State Building.
+- Graphics: neon halos are drawn only when the post-process glow is off; steam uses fewer puffs; traffic, steam and shop lights only run while you are in New York.
+
+## Final pass
+- "Travelling to <city>…" screen on the black fade (`#fdt`), the destination is pre-rendered once while the screen is black so the first visible frame does not hitch.
+- Leaving a city also ends an in-progress shop tour (host returns to the counter).
+- Larger touch targets on touch devices (top-bar buttons, taxi menu options, Skip ride).
+- Tested: every city -> every taxi route -> every other city, rapid switching, interrupted tours/pets/taxis, skip at every point of a ride, touch on phone/tablet sizes, HUD/music/Graphics in every city, and the offline copy.

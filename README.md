@@ -1,12 +1,13 @@
 # Paris Stroll — a calm 3D city-tour game
 
 Walk through a golden-hour Paris boulevard, step into cafés and shops, talk to the
-people you meet, pet cats and dogs, and take a taxi to Montmartre, a Provence village,
-Rome, Santorini or London.
+people you meet, pet cats and dogs, and travel to Montmartre, a Provence village,
+Rome, Santorini, London or New York, by taxi or straight from the city list.
 
 ## How to run
 1. Unzip the folder.
-2. Open `index.html` in a modern browser (Chrome, Edge, Firefox, Safari).
+2. Open `index.html` in a modern browser (Chrome, Edge, Firefox, Safari), or host the
+   folder on GitHub Pages (it is one static file, no build step).
 3. You need an internet connection the first time, because the 3D library (three.js)
    is loaded from a CDN. For fully offline use see "Offline" below.
 
@@ -15,14 +16,47 @@ Rome, Santorini or London.
 - **Drag** to look around
 - **Click / tap** the ground to walk there, or a person / animal to go to them
 - **E** talk to someone nearby, **F** pet a nearby cat or dog
-- **T** (or the Taxi button) call a taxi, then pick a destination
+- **C** (or the **🌍 Cities** button) opens the city list. Pick a city to travel there at once, no taxi
+  needed. **Esc**, **C**, the ✕ or a tap outside closes it. Arrow keys / Tab and Enter work too.
+- **T** (or the **🚕 Taxi** button) calls a taxi. Its menu shows only the city you are in:
+  three routes, then **Go to another city…** (opens the city list).
+  - **City centre**: drive to the main street or square and get out to walk around
+  - **Café / shop**: drive to a café or shop and step out at its door
+  - **Scenic ride**: a short guided drive along the best streets, with the driver chatting and the
+    camera riding in the cab. **Esc**, **Space**, **Enter**, a tap anywhere or the **Skip ride** button
+    ends it early and drops you at the end point
 - **Music** button toggles the calm background music
-- **Graphics** button switches the post-processing effects off if it runs slowly
+- **Graphics** button switches the post-processing glow off if it runs slowly (neon signs keep a
+  soft halo either way)
+- While you travel, a short "Travelling to…" screen fades in and out
+
+All controls work on touch screens (phones and tablets): tap the buttons, tap the ground to walk,
+tap menu options, tap the screen to skip a scenic ride.
+
+## The taxi routes
+| City | City centre | Café / shop | Scenic ride |
+|---|---|---|---|
+| Paris | The fountain square | Café du Soleil | The boulevard, past the fountain, to the river and the tower |
+| Montmartre | The square on the hill | Café de la Butte | Up the hill under the bunting to the white domes |
+| Provence | The village square and well | Café du Platane | Through the square and out to the lavender fields |
+| Rome | The piazza and fountain | Marco's gelato | Around the fountain and down to the Colosseum |
+| Santorini | The white piazza | Taverna Ilios | Down the lane, across the piazza, out to the cliff edge |
+| London | The high street | The Crown & Anchor | Down the high street to the river and the clock tower |
+| New York | Midtown street | Grind & Grain coffee | The avenue past the hot dog cart, subway steps and skyline to the Empire State Building |
 
 ## What is in it
-- Paris boulevard with 22 enterable shops (hosts and guides, a tour in each), a fountain,
+- **Paris**: boulevard with 22 enterable shops (hosts and guides, a tour in each), a fountain,
   market stalls, the Seine, a bridge and the Eiffel Tower, plus endless city around you
-- Montmartre café square, Provence village, Rome piazza, Santorini cliff village, London street
+- **Montmartre** café square, **Provence** village, **Rome** piazza, **Santorini** cliff village,
+  **London** street
+- **New York**: an avenue at golden hour. Brownstones with stoops, brick apartments with fire
+  escapes and rooftop water towers, a skyline, crosswalks and working traffic lights, yellow cabs and
+  a bus, a hot dog cart, a newsstand, a subway entrance, a steam vent, string lights and neon.
+  Six enterable shops (coffee, bodega, pizza, deli, bagels, records), ten neighbours to talk to,
+  six cats and dogs to pet, and the Empire State Building at the end of the street
+- Each of Paris and New York has its own HUD counters (Neighbours, Shops, Pets) and its own ending
+  moment when you have met everyone and reach the landmark. In other cities the Paris counters stay
+  visible, dimmed
 - Walking, sitting and playing people, traffic, buses, boats, scooters, a taxi with a driver
 - Eight bird species, cats and dogs in many colours, many kinds of trees (with fruit, blossom,
   bougainvillea)
@@ -30,11 +64,18 @@ Rome, Santorini or London.
 ## Offline use (optional)
 Run `get-offline-libs.sh` (Mac/Linux) or `get-offline-libs.bat` (Windows) once while online.
 It downloads the 9 three.js files into a `libs/` folder and writes `index-offline.html`
-that uses them. Then open `index-offline.html`.
+that uses them. Then open `index-offline.html`. Run it again after updating `index.html`, so the
+offline copy is regenerated.
+
+## Hosting on GitHub Pages
+Push `index.html` (and the README) to a repository, then turn on Pages for the branch. Nothing else is
+needed: the game uses no other files, no server and no browser storage. `index-offline.html` and
+`libs/` are optional and only for offline use.
 
 ## Files
 - `index.html` — the whole game (HTML + CSS + JavaScript, no other assets)
 - `get-offline-libs.sh` / `.bat` — optional offline setup
 - `README.md` — this file
+- `CHANGES.md` — notes on the city registry, taxi routes and New York
 
 Built with three.js r128 (MIT licence).
