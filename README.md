@@ -28,7 +28,7 @@ Rome, Santorini, London or New York, by taxi or straight from the city list.
 - **Music** button toggles the calm background music
 - **Graphics** button switches the post-processing glow off if it runs slowly (neon signs keep a
   soft halo either way)
-- While you travel, a short "Travelling to…" screen fades in and out
+- While you travel, a "Travelling to…" screen closes in like an iris, shows a small progress bar while the new city is prepared, and opens again on the new city. It never stays longer than about 9 seconds
 
 All controls work on touch screens (phones and tablets): tap the buttons, tap the ground to walk,
 tap menu options, tap the screen to skip a scenic ride.
@@ -53,7 +53,10 @@ tap menu options, tap the screen to skip a scenic ride.
   escapes and rooftop water towers, a skyline, crosswalks and working traffic lights, yellow cabs and
   a bus, a hot dog cart, a newsstand, a subway entrance, a steam vent, string lights and neon.
   Six enterable shops (coffee, bodega, pizza, deli, bagels, records), ten neighbours to talk to,
-  six cats and dogs to pet, and the Empire State Building at the end of the street
+  six cats and dogs to pet, and the Empire State Building at the end of the street.
+  It is rush hour: commuters with briefcases, backpacks, shopping bags and coffee hurry along the
+  sidewalks, wait at the corners, cross the avenue when the cars stop, and go in and out of the
+  office lobbies. Traffic is faster and the lights change quickly
 - Each of Paris and New York has its own HUD counters (Neighbours, Shops, Pets) and its own ending
   moment when you have met everyone and reach the landmark. In other cities the Paris counters stay
   visible, dimmed

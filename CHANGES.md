@@ -46,3 +46,8 @@ Refactor only: no new cities, no new UI. All changes are in `index.html` (see `c
 - Leaving a city also ends an in-progress shop tour (host returns to the counter).
 - Larger touch targets on touch devices (top-bar buttons, taxi menu options, Skip ride).
 - Tested: every city -> every taxi route -> every other city, rapid switching, interrupted tours/pets/taxis, skip at every point of a ride, touch on phone/tablet sizes, HUD/music/Graphics in every city, and the offline copy.
+
+## Travel screen and New York rush
+- Travel screen: the black fade is now an iris (closes over the old city, opens on the new one) with a progress bar. The destination's textures are uploaded a few per frame while it is up, every shader is compiled once at the start (the Start button waits, "Loading scenery…"), and a 9 s watchdog plus try/catch guarantees the screen always clears, even if something fails.
+- New York rush hour: 16 commuters (bags, backpacks, coffee) walk fast along the sidewalks, wait at the corner while cross traffic moves, cross the avenue on the red, and go into and out of 11 office lobbies. The ambient crowd is faster in New York, cars are faster, cars stop before the crosswalk, and the light cycle is 20 s. Sidewalk furniture moved to the kerb to keep a walking lane clear.
+- The main character got a styled hairstyle, stronger jaw and brows; every person got a nape hair piece; trees are denser with root flares and leaf litter.
