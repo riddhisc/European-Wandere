@@ -254,7 +254,7 @@ function person(sk,sh,pa,ha,shoe=0x2a2a2a,hero=0){
  let hs=((sk*7+sh*13+ha*3+pa)>>>0),h=n=>((hs>>>n)&255)/255,fem=h(3)>.55,sty=(h(5)*4)|0,acc=(h(8)*7)|0,bd=!fem&&h(11)>.72,dress=fem&&h(6)>.45,bald=h(13)>.93;
  if(hero){fem=false;sty=-1;acc=0;bd=false;dress=false;bald=false}
  const g=new T.Group(),R=new T.Group(),u={eyes:[]};g.add(R);const wv=.92+h(1)*.16;R.scale.set(wv*(fem?.93:1),.95+h(2)*.1,wv*(fem?.9:1));
- const SK=MC(sk,{roughness:.6}),SH=CL(sh),PA=CL(pa),HA=MC(ha,{roughness:.5,metalness:.05}),sneak=h(9)>.5,SHO=MC(shoe,{roughness:.5}),SOL=MC(sneak?0xf0eee8:0x1a1a1a,{roughness:.7}),WHT=MC(0xf4f2ee,{roughness:.3}),LIP=MC(0xb4585a,{roughness:.4});
+ const SK=MC(sk,{roughness:.6}),SH=CL(sh),PA=CL(pa),HA=MC(ha,{roughness:hero?.95:.5,metalness:hero?0:.05}),sneak=h(9)>.5,SHO=MC(shoe,{roughness:.5}),SOL=MC(sneak?0xf0eee8:0x1a1a1a,{roughness:.7}),WHT=MC(0xf4f2ee,{roughness:.3}),LIP=MC(0xb4585a,{roughness:.4});
  const mk=(geo,m,x,y,z,sx,sy,sz,p,c)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=!!c;(p||R).add(o);return o};
  const piv=(x,y,z)=>{const p=new T.Group();p.position.set(x,y,z);R.add(p);return p};
  u.fine=new T.Group();R.add(u.fine);
@@ -276,7 +276,7 @@ function person(sk,sh,pa,ha,shoe=0x2a2a2a,hero=0){
   mk(GB,HA,s*.033,hero?.14:.142,.088,hero?.046:.036,hero?.011:.007,hero?.012:.01,fc).rotation.z=-s*(fem?.18:hero?.14:.1)});
  mk(GB,SK,0,.075,.088,.012,.05,.016,fc).rotation.x=-.3;mk(GS,SK,0,.05,.098,.016,.014,.016,fc);[-1,1].forEach(s=>mk(GS,BKM,s*.008,.046,.104,.004,.003,.003,fc));
  const mo=new T.Group();mo.position.set(0,.015,.098);fc.add(mo);u.mouth=mo;mk(GS,LIP,0,.006,0,.02,.006,.01,mo);mk(GS,MC(0xc4686a,{roughness:.4}),0,-.004,.001,.018,.007,.01,mo);mk(GB,MC(0x5a2a2a),0,0,-.002,.034,.002,.004,mo);
- if(hero&&!bald){const lt=(c,k)=>(Math.min(255,(c>>16&255)*k)<<16)|(Math.min(255,(c>>8&255)*k)<<8)|Math.min(255,(c&255)*k),HL=MC(lt(ha,1.7),{roughness:.4,metalness:.08}),HD=MC(lt(ha,.7),{roughness:.6});
+ if(hero&&!bald){const lt=(c,k)=>(Math.min(255,(c>>16&255)*k)<<16)|(Math.min(255,(c>>8&255)*k)<<8)|Math.min(255,(c&255)*k),HL=HA,HD=HA;
   mk(GH,HA,0,.1,-.006,.09,.122,.108,hd,1).rotation.x=-.26;mk(GHB,HA,0,.1,-.006,.092,.122,.11,hd,1).rotation.x=-.26;
   [-1,1].forEach(s=>{mk(GS,HD,s*.079,.13,-.012,.011,.04,.062,hd);mk(GB,HD,s*.081,.075,.028,.008,.042,.014,hd)});mk(GS,HD,0,.012,-.068,.052,.03,.034,hd);
   mk(GS,HA,0,.205,.04,.074,.045,.07,hd,1).rotation.x=-.4;mk(GS,HL,.012,.228,.03,.05,.02,.052,hd).rotation.x=-.45;mk(GS,HL,-.032,.195,-.02,.028,.016,.05,hd);mk(GS,HL,.036,.19,-.04,.026,.015,.046,hd);mk(GS,HA,0,.18,.07,.064,.017,.032,hd).rotation.x=.3}
@@ -336,7 +336,7 @@ function personOld(sk,sh,pa,ha,shoe=0x2a2a2a){const g=new T.Group(),u={};
  [-.06,.06].forEach(x=>{const e=new T.Mesh(new T.SphereGeometry(.02,6,6),M(0x111111));e.position.set(x,1.64,.16);g.add(e)});
  g.userData.u=u;return g}
 const walk=(g,t)=>{const a=Math.sin(t)*.7,u=g.userData.u;u.l.rotation.x=a;u.r.rotation.x=-a;u.a.rotation.x=-a;u.b.rotation.x=a};
-const P=person(0xf0b48a,0x1fa7b5,0x2f4a8a,0x3a2418,0xf58a2b,1);P.position.set(0,0,50);S.add(P);
+const P=person(0xf0b48a,0x1fa7b5,0x2f4a8a,0x101012,0xf58a2b,1);P.position.set(0,0,50);S.add(P);
 
 const N=[
 {n:"Margaux",r:"flower seller",p:[-8.6,18],c:[0xf0b48a,0xd94f7a,0x4a3a6a,0x7a4a2a],again:"Come back for a flower tomorrow.",d:{
