@@ -16,7 +16,7 @@ Rome, Santorini, London or New York, by taxi or straight from the city list.
 - **Drag** to look around
 - **Click / tap** the ground to walk there, or a person / animal to go to them
 - **E** talk to someone nearby, **F** pet a nearby cat or dog
-- **C** (or the **🌍 Cities** button) opens the city list. Pick a city to travel there at once, no taxi
+- **C** (or the **🌍 Cities** button) opens the city list. Pick **Vietnam** to open its own list of cities. Pick a city to travel there at once, no taxi
   needed. **Esc**, **C**, the ✕ or a tap outside closes it. Arrow keys / Tab and Enter work too.
 - **T** (or the **🚕 Taxi** button) calls a taxi. Its menu shows only the city you are in:
   three routes, then **Go to another city…** (opens the city list).
@@ -42,6 +42,10 @@ tap menu options, tap the screen to skip a scenic ride.
 | Rome | The piazza and fountain | Marco's gelato | Around the fountain and down to the Colosseum |
 | Santorini | The white piazza | Taverna Ilios | Down the lane, across the piazza, out to the cliff edge |
 | London | The high street | The Crown & Anchor | Down the high street to the river and the clock tower |
+| Hanoi | Old Quarter street | Egg coffee | Down the Old Quarter, under the wires, to the lake and the red bridge |
+| Ho Chi Minh City | Downtown street | Saigon coffee | The boulevard to the river and Landmark 81 |
+| Hoi An | Lantern street | Silk tailor | The lantern street to the Japanese Covered Bridge |
+| Phu Quoc | Beach road | Coconut coffee | The beach road to the pier, lighthouse and sunset |
 | New York | Midtown street | Grind & Grain coffee | The avenue past the hot dog cart, subway steps and skyline to the Empire State Building |
 
 ## What is in it

@@ -32,6 +32,7 @@ button:hover{background:#ffd27a33}
 #cp{position:relative;box-sizing:border-box;width:min(94vw,520px);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;background:#241333f2;border:1px solid #ffd27a77;border-radius:18px;padding:16px 18px;animation:cin .18s ease-out}
 #cp h2{margin:0;font-size:20px;color:var(--g)}
 #cs{margin:4px 0 12px;font-size:15px;opacity:.85}
+#cb{margin:0 0 10px;padding:6px 12px;font-size:14px;min-height:34px}
 #cx{position:absolute;top:10px;right:10px;width:32px;height:32px;padding:0;display:grid;place-items:center;font-size:15px}
 #cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
 .cc{display:flex;align-items:center;gap:12px;text-align:left;border-radius:14px;padding:10px 12px;min-height:58px;touch-action:manipulation}
@@ -42,7 +43,7 @@ button:hover{background:#ffd27a33}
 #ck{margin:12px 0 0;font-size:13px;opacity:.65;text-align:center}
 @keyframes cin{from{opacity:0;transform:translateY(8px) scale(.98)}}
 @media (hover:none){#ck{display:none}}
-@media (pointer:coarse){#bar button{min-height:38px;padding-top:0;padding-bottom:0}#opts button{min-height:40px}#skip{min-height:42px}}
+@media (pointer:coarse){#cb{min-height:42px}#bar button{min-height:38px;padding-top:0;padding-bottom:0}#opts button{min-height:40px}#skip{min-height:42px}}
 @media (prefers-reduced-motion:reduce){#cp{animation:none}}
 @media (max-width:960px){#hud{top:calc(54px + env(safe-area-inset-top,0px))}#tt{top:calc(98px + env(safe-area-inset-top,0px))}}
 @media (max-width:500px){#bar{gap:6px}#bar button{padding:5px 9px;font-size:13px}}
@@ -57,7 +58,7 @@ button:disabled{opacity:.6;cursor:wait}
 <div id="bar"><button id="snd">Music off</button><button id="tx">🚕 Taxi (T)</button><button id="cy" aria-haspopup="dialog">🌍 Cities (C)</button><button id="fx">Graphics: High</button></div><div id="fd"><div id="fdt"></div><div id="fdb"><i id="fdi"></i></div></div><div id="tt"></div><div id="pr"></div>
 <div id="dlg"><div id="who"></div><div id="say"></div><div id="opts"></div></div>
 <button id="skip" type="button">Skip ride ⏭</button>
-<div id="cities" aria-hidden="true"><div id="cp" role="dialog" aria-modal="true" aria-labelledby="ct"><h2 id="ct">Where to?</h2><p id="cs">Pick a city to travel there.</p><button id="cx" type="button" aria-label="Close">✕</button><div id="cl"></div><p id="ck">↑ ↓ ← → to browse · Enter to go · C or Esc to close</p></div></div>
+<div id="cities" aria-hidden="true"><div id="cp" role="dialog" aria-modal="true" aria-labelledby="ct"><h2 id="ct">Where to?</h2><p id="cs">Pick a city to travel there.</p><button id="cb" type="button" hidden>← All places</button><button id="cx" type="button" aria-label="Close">✕</button><div id="cl"></div><p id="ck">↑ ↓ ← → to browse · Enter to go · C or Esc to close</p></div></div>
 <div id="intro" class="ov"><div><h1>Paris Stroll</h1>
 <p>Walk a golden-hour boulevard past shops and a market, cross the Seine, and reach the Eiffel Tower. Step into cafés and shops, and say hello to the strangers you meet.<br><br>W A S D or arrow keys to walk, Shift to run, drag to look around. Or just tap the ground or a person.</p>
 <button class="big" id="go">Start walking</button></div></div>
@@ -512,7 +513,7 @@ tick.push((dt,t)=>{kids.forEach((k,i)=>{k.a+=dt*(.8+i*.05);k.g.position.set(Math
 // endless forest outside the city
 const FT=[...Array(60)].map(()=>{const g=treeAt(['plane','olive','apple','willow','cypress','pine'][(rnd()*6)|0],0,0,.9+rnd()*.5);sway.pop();g.userData={ox:rnd()*300,oz:rnd()*300};return g});
 const FT0=[...Array(0)].map(()=>{const g=new T.Group(),t=new T.Mesh(new T.CylinderGeometry(.25,.35,2.6,6),M(0x5a3a22)),f=new T.Mesh(new T.IcosahedronGeometry(1.8,1),M(0x6f8a3a,{bumpMap:leafTex('plane'),bumpScale:3}));t.position.y=1.3;f.position.y=3.6;f.castShadow=t.castShadow=true;g.add(t,f);g.userData={ox:rnd()*300,oz:rnd()*300};S.add(g);return g});
-const inZ=(x,z)=>(Math.abs(x)<230&&z<340&&z>-430)||Math.hypot(x-VX,z)<260||Math.hypot(x-MX,z)<260||[RX,GX,LX].some(a=>Math.hypot(x-a,z)<260)||Math.hypot(x-NX,z+110)<340;
+const inZ=(x,z)=>(Math.abs(x)<230&&z<340&&z>-430)||Math.hypot(x-VX,z)<260||Math.hypot(x-MX,z)<260||[RX,GX,LX].some(a=>Math.hypot(x-a,z)<260)||Math.hypot(x-NX,z+110)<340||[20000,24000,28000,32000].some(a=>Math.hypot(x-a,z+100)<330);
 tick.push(()=>FT.forEach(g=>{const u=g.userData,px=P.position.x,pz=P.position.z,x=px+(((u.ox-px)%300)+450)%300-150,z=pz+(((u.oz-pz)%300)+450)%300-150,d=Math.hypot(x-px,z-pz),s=Math.min(1,(145-d)/25);g.position.set(x,0,z);g.scale.setScalar(Math.max(.001,s));g.visible=!inZ(x,z);if(g.visible&&d<.9&&s>.5){const l=d||1;P.position.x=x+(px-x)/l*.9;P.position.z=z+(pz-z)/l*.9}}));
 let hint=0;tick.push(()=>{if(!hint&&started&&Math.abs(P.position.x)<3000&&(P.position.z>85||P.position.z<-235)){hint=1;tt('Feeling lost? Press T or tap Taxi to hail a cab.',5500)}});
 // taxi
@@ -579,9 +580,9 @@ function setMoodOld(m){const d=m==='d';sky.material.map=d?SK1:SK0;S.fog.color.se
 // A scenic route also has path [[x,z],...] (waypoints), speed (m/s) and say [[progress 0..1,'driver chat'],...]; its spawn is the drop-off
 // (if omitted it is worked out from the end of the path). Every route point must lie inside its own city (checked at load). enter(from,route), leave(to).
 // All location changes go through switchCity(cityId, routeId?).
-const CITIES={},CITY_ORDER=[],PLACE_ORDER=['newyork','rome','london','greece','mont','vill','paris'],HUD_HOME='paris',noHud={neighbours:()=>0,shops:()=>0};
+const CITIES={},CITY_ORDER=[],PLACE_ORDER=['hanoi','hcmc','hoian','phuquoc','newyork','rome','london','greece','mont','vill','paris'],HUD_HOME='paris',noHud={neighbours:()=>0,shops:()=>0};
 function leaveCity(to){tgt=null;pend=null;if(tour){tour.p.g.position.set(tour.p.p[0],0,tour.p.p[1]);tour=null}if(tx.s){tx.s=0;tx.t=0;taxi.visible=false}if(PET){PET.o.st='idle';PET.o.t=3;P.userData.u.b.rotation.z=0;PET=null}}
-function enterCity(from,route){const sp=(route&&route.spawn)||this.spawn;P.position.set(sp.x,0,sp.z);tgt=null;pend=null;cy=sp.heading;setMood(this.mood);cam.position.set(sp.x,4,sp.z+9);curPlace=this.id}
+function enterCity(from,route){if(this.build&&!this.built){this.built=1;try{this.build()}catch(e){console.error('building '+this.id+' failed',e)}}const sp=(route&&route.spawn)||this.spawn;P.position.set(sp.x,0,sp.z);tgt=null;pend=null;cy=sp.heading;setMood(this.mood);cam.position.set(sp.x,4,sp.z+9);curPlace=this.id}
 function normRoute(r){if(r.path&&!r.spawn){const n=r.path.length,e=r.path[n-1],q=r.path[n-2],h=Math.atan2(e[0]-q[0],e[1]-q[1]);r.spawn={x:e[0]-Math.cos(h)*3,z:e[1]+Math.sin(h)*3,heading:h}}r.speed=r.speed||9;return r}
 function defCity(c){c.routes=(c.routes||[]).map(normRoute);c.enter=c.enter||enterCity;c.leave=c.leave||leaveCity;CITIES[c.id]=c;CITY_ORDER.push(c.id);return c}
 defCity({id:'paris',name:'Paris',icon:'🗼',color:'#ffd27a',blurb:'Golden-hour boulevard and the tower',cx:0,owns:()=>true,spawn:{x:0,z:50,heading:Math.PI},mood:'g',arrive:'the boulevard',hud:{own:1},ending:{z:-158,title:'Golden hour',text:'You’ve met everyone, and the tower is glowing in front of you. A very good evening.',toast:'Everyone has waved goodbye. Walk to the tower for golden hour.'},routes:[
@@ -618,6 +619,26 @@ defCity({id:'newyork',name:'New York',icon:'🗽',color:'#f2c230',blurb:'Brownst
  {id:'centre',kind:'centre',label:'Midtown street',line:'Midtown! Yellow cabs, steam, and everybody in a hurry. Best street in the world, ask anyone.',arrive:'the avenue, right in the middle of Midtown',spawn:{x:NX-9.4,z:6,heading:Math.PI}},
  {id:'cafe',kind:'cafe',label:'Grind & Grain coffee',line:'Grind & Grain, with the blue awning. Mia pulls the best shot on the avenue. Try the oat flat white.',arrive:'Grind & Grain. The door is right in front of you',spawn:{x:NX+9.6,z:36,heading:Math.PI/2}},
  {id:'scenic',kind:'scenic',label:'Scenic ride',line:'Down the avenue past the hot dog cart, the subway steps and the whole skyline. Sit back and let me drive.',arrive:'the end of the avenue, with the Empire State Building ahead',speed:9,path:[[NX,80],[NX,52],[NX,24],[NX+1.5,-10],[NX,-50],[NX,-100],[NX,-140],[NX,-186]],say:[[.02,'Welcome to New York. Keep your hands inside, your eyes on the skyline, and your wallet where I can see it.'],[.3,'Gus’s hot dog cart on your right. Twenty-six years, same corner. Best onions in Midtown.'],[.55,'Subway on your left. Nobody looks up down there, so look up here.'],[.85,'There she is. The Empire State Building. The sun always finds her first.']]}
+ ]});
+defCity({id:'hanoi',name:'Hanoi',icon:'🛵',color:'#e8b020',blurb:'Old Quarter lanes, motorbikes and egg coffee',country:'Vietnam',cx:20000,owns:x=>x>18000&&x<22000,spawn:{x:20000,z:46,heading:Math.PI},mood:'g',arrive:'Hanoi. The Old Quarter at golden hour',hud:{own:1},build:()=>window.buildVN('hanoi'),ending:{z:-185,title:'Evening by the lake',text:'You’ve said xin chào to the whole street, and the red bridge is glowing over Hoan Kiem Lake. A very good evening in Hanoi.',toast:'Everyone on the street says xin chào. Walk to the lake for the red bridge.'},routes:[
+ {id:'centre',kind:'centre',label:'Old Quarter street',line:'The Old Quarter! Everything on the sidewalk, nothing where you left it.',arrive:'the middle of the Old Quarter',spawn:{x:20000,z:4,heading:Math.PI}},
+ {id:'cafe',kind:'cafe',label:'Egg coffee',line:'Cà phê trứng! Linh whisks it for ten minutes. Hold on, the bikes will make way for us.',arrive:'Linh’s egg coffee. The open door is in front of you',spawn:{x:20000+(9.4),z:28,heading:Math.PI/2}},
+ {id:'scenic',kind:'scenic',label:'Scenic ride',line:'Down the Old Quarter, under the wires, all the way to the lake. Bikes everywhere, relax, they will go round us.',arrive:'the end of the street, with the lake and the red bridge ahead',speed:6,path:[[20000,76],[20000,50],[20000+1,20],[20000-1,-20],[20000,-60],[20000,-110],[20000,-150],[20000,-182]],say:[[.02,'Xin chào! Welcome to the Old Quarter. Thirty-six streets, and every one has a different thing to sell.'],[.4,'Look up. The wires are an art form. Nobody knows who pays for them.'],[.8,'And there is the lake. The red bridge, the turtle tower. Hanoi at its prettiest.']]}
+ ]});
+defCity({id:'hcmc',name:'Ho Chi Minh City',icon:'🌆',color:'#da251d',blurb:'Saigon boulevards, towers and a river of motorbikes',country:'Vietnam',cx:24000,owns:x=>x>22000&&x<26000,spawn:{x:24000,z:46,heading:Math.PI},mood:'g',arrive:'Ho Chi Minh City. Saigon at golden hour',hud:{own:1},build:()=>window.buildVN('hcmc'),ending:{z:-185,title:'Saigon at dusk',text:'You’ve said chào to the whole street, and Landmark 81 is glowing over the Saigon River. A very good evening in Ho Chi Minh City.',toast:'Everyone on the street says chào. Walk to the river for Landmark 81.'},routes:[
+ {id:'centre',kind:'centre',label:'Downtown street',line:'Downtown! Coffee on every corner, a tower on every skyline.',arrive:'the middle of downtown',spawn:{x:24000,z:6,heading:Math.PI}},
+ {id:'cafe',kind:'cafe',label:'Saigon coffee',line:'Cà phê sữa đá at Phong’s. Strong enough to beat the traffic, and we will too.',arrive:'Phong’s coffee shop. The open door is in front of you',spawn:{x:24000+(-9.4),z:34,heading:-Math.PI/2}},
+ {id:'scenic',kind:'scenic',label:'Scenic ride',line:'Down the boulevard, past the shops and the towers, straight to the river. Hold on to your hat.',arrive:'the end of the boulevard, with Landmark 81 across the river',speed:8,path:[[24000,76],[24000,50],[24000+1,20],[24000-1,-20],[24000,-60],[24000,-110],[24000,-150],[24000,-184]],say:[[.02,'Chào! Welcome to Sài Gòn, nine million people and eight million motorbikes.'],[.4,'Notice the rhythm. Nobody stops, everybody flows. It looks mad, but it works.'],[.8,'There. Landmark 81. The tallest in the country, and it never sleeps.']]}
+ ]});
+defCity({id:'hoian',name:'Hoi An',icon:'🏮',color:'#f0a020',blurb:'Lantern-lit old town and a river of boats',country:'Vietnam',cx:28000,owns:x=>x>26000&&x<30000,spawn:{x:28000,z:46,heading:Math.PI},mood:'g',arrive:'Hoi An. The old town at lantern time',hud:{own:1},build:()=>window.buildVN('hoian'),ending:{z:-185,title:'Lantern night',text:'You’ve said xin chào to the whole street, and the Japanese Covered Bridge is glowing with lanterns. A very good night in Hoi An.',toast:'Everyone on the street says xin chào. Walk to the river for the Covered Bridge.'},routes:[
+ {id:'centre',kind:'centre',label:'Lantern street',line:'The lantern street! Take your time, nothing here is in a hurry.',arrive:'the middle of the lantern street',spawn:{x:28000,z:-4,heading:Math.PI}},
+ {id:'cafe',kind:'cafe',label:'Silk tailor',line:'Chị Thu’s tailor shop. A silk dress by tomorrow, if you can pick the colour.',arrive:'Chị Thu’s tailor shop. The open door is in front of you',spawn:{x:28000+(9.4),z:26,heading:Math.PI/2}},
+ {id:'scenic',kind:'scenic',label:'Scenic ride',line:'Down the lantern street and out to the old Japanese bridge. The slowest, prettiest drive in Vietnam.',arrive:'the end of the street, with the Covered Bridge ahead',speed:5,path:[[28000,76],[28000,50],[28000+1,20],[28000-1,-20],[28000,-60],[28000,-110],[28000,-150],[28000,-190]],say:[[.02,'Xin chào! Hội An. Four hundred years of trade, and now of lanterns.'],[.4,'Yellow walls, tiled roofs, silk lanterns. Every shop has a story and a tailor.'],[.8,'And there, the Covered Bridge. Built by Japanese merchants to cross the canal, and to keep the dragon away.']]}
+ ]});
+defCity({id:'phuquoc',name:'Phu Quoc',icon:'🌴',color:'#3ab8c8',blurb:'Island beach town, a wooden pier and a lighthouse at sunset',country:'Vietnam',cx:32000,owns:x=>x>30000&&x<40000,spawn:{x:32000,z:46,heading:Math.PI},mood:'g',arrive:'Phu Quoc. The island at sunset',hud:{own:1},build:()=>window.buildVN('phuquoc'),ending:{z:-185,title:'Sunset on the pier',text:'You’ve said chào to the whole street, and the sun is melting into the sea beyond the pier. A very good evening on Phú Quốc.',toast:'Everyone on the road says chào. Walk to the beach for the pier and the sunset.'},routes:[
+ {id:'centre',kind:'centre',label:'Beach road',line:'The beach road! One side the sea, one side the street food. Hard to choose.',arrive:'the middle of the beach road',spawn:{x:32000,z:0,heading:Math.PI}},
+ {id:'cafe',kind:'cafe',label:'Coconut coffee',line:'Út’s coconut coffee, cold and slushy, ten steps from the sea.',arrive:'Út’s coconut coffee. The open door is in front of you',spawn:{x:32000+(9.4),z:-30,heading:Math.PI/2}},
+ {id:'scenic',kind:'scenic',label:'Scenic ride',line:'Down the beach road to the pier, with the whole sea opening up ahead. Perfect timing for sunset.',arrive:'the end of the road, with the pier and the sunset ahead',speed:7,path:[[32000,76],[32000,50],[32000+1,20],[32000-1,-20],[32000,-60],[32000,-110],[32000,-150],[32000,-186]],say:[[.02,'Chào! Phú Quốc, the pearl island. Pepper, fish sauce and the best sunsets in the country.'],[.4,'Windows down. That smell is salt, grilled squid and coconut.'],[.8,'There, the pier and the old lighthouse on its rock. Now you understand why I never leave.']]}
  ]});
 // load-time guard: 3 routes per city (centre, cafe, scenic), all inside their own city
 function checkRoutes(){CITY_ORDER.forEach(id=>{const c=CITIES[id];if(c.routes.map(r=>r.kind).join()!=='centre,cafe,scenic')console.error('city '+id+' needs exactly 3 routes: centre, cafe, scenic');c.routes.forEach(r=>{if([r.spawn.x,...(r.path||[]).map(q=>q[0])].some(x=>placeOf(x)!==id))console.error('route '+id+'/'+r.id+' leaves its own city')})})}
@@ -886,7 +907,7 @@ const wm=new T.MeshBasicMaterial({color:0x2b1a3a,side:T.DoubleSide});
 const birds=[...Array(9)].map((_,i)=>{const g=new T.Group(),a=new T.Mesh(new T.PlaneGeometry(.9,.3).translate(.45,0,0),wm),b=a.clone();b.scale.x=-1;g.add(a,b);g.userData={a,b,r:10+i*2.2,h:9+(i%4)*3,s:.25+i*.03,o:i*.7};S.add(g);return g});
 
 // ===== NEW YORK: avenue at golden hour. Reuses box / lab / ct / treeAt / lampAt / car / person / themed / sitter =====
-var NYP=[],NYL={red:false};
+var NYP=[],NYL={red:false,ls:[]};
 {
 const ms=(g,m,x,y,z,sh)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);if(sh)o.castShadow=true;S.add(o);return o},bm=c=>new T.MeshBasicMaterial({color:c}),hx=c=>'#'+c.toString(16).padStart(6,'0');
 const flat=(x,z,w,d,mat,y)=>{const o=new T.Mesh(new T.PlaneGeometry(w,d),mat);o.rotation.x=-Math.PI/2;o.position.set(x,y,z);o.receiveShadow=true;S.add(o);return o};
@@ -937,7 +958,7 @@ function nyShop(Y){const s=Y.s,zc=Y.zc,fx=NX+12*s,bx=NX+26*s,wm=M(0x2a2a2e,{emis
  sign(Y.neon[0],'#0a0610',Y.neon[1],2.4,.8,fx+s*.45,2.9,zc-4.6,-s*Math.PI/2,Y.neon[1]);
  [-4,0,4].forEach(d=>{const l=ms(new T.SphereGeometry(.22,10,10),bm(0xffd890),NX+s*19,3.2,zc+d);box(.02,.8,.02,NX+s*19,3.65,zc+d,M(0x222222),0)});
  nb(s,zc,16,14,Y.up||26,pk(FA.apt),4.3,true);
- const th=[Y.host,Y.role,Y.cl,Y.hi,Y.rec,Y.tour,Y.dec,11.5,0],q={x0:lo,x1:hi,z0:zc-8,z1:zc+8,seen:false,n:Y.name,k:99,s,zc,ox:NX,th,nm:Y.id};shops.push(q);themed(q);NYSH.push(q);
+ const th=[Y.host,Y.role,Y.cl,Y.hi,Y.rec,Y.tour,Y.dec,11.5,0],q={x0:lo,x1:hi,z0:zc-8,z1:zc+8,seen:false,n:Y.name,k:99,s,zc,ox:NX,th,nm:Y.id};shops.push(q);themed(q);NYSH.push(q);NYL.ls.push(q);
  if(Y.id==='bodega'||Y.id==='pizza')fe(s,zc+5,Y.up||26,3.4)}
 const NYSH=[];
 // neon signs get a soft halo sprite, shown only when the post-process glow (Graphics: High) is off, so they glow either way
@@ -1053,8 +1074,8 @@ ESB.position.set(NX,0,-262);S.add(ESB);C.push([NX-22,NX+22,-284,-240]);
 // ---------- per-frame: neon halos, shop lights, beacon (all idle when you are not in New York)
 const SL=[0,1].map(()=>{const l=new T.PointLight(0xffc27a,0,18,1.5);l.position.set(NX,-50,0);S.add(l);return l});
 tick.push((dt,t)=>{const ny=curPlace==='newyork';halos.forEach(o=>o.visible=ny&&!gfx);beacon.material.color.setHex(Math.sin(t*3)>0?0xff2a2a:0x551111);
- const ds=ny?NYSH.map(q=>({q,d:Math.hypot(P.position.x-(NX+q.s*19),P.position.z-q.zc)})).sort((a,b)=>a.d-b.d):[];
- SL.forEach((l,i)=>{const e=ds[i];if(e&&e.d<45){l.position.set(NX+e.q.s*19,2.8,e.q.zc);l.intensity=1.3}else l.intensity=0});
+ const ds=NYL.ls.filter(q=>Math.abs(P.position.x-q.ox)<400).map(q=>({q,d:Math.hypot(P.position.x-(q.ox+q.s*19),P.position.z-q.zc)})).sort((a,b)=>a.d-b.d);
+ SL.forEach((l,i)=>{const e=ds[i];if(e&&e.d<45){l.position.set(e.q.ox+e.q.s*19,2.8,e.q.zc);l.intensity=1.3}else l.intensity=0});
  puffs.forEach((p,i)=>{const o=p.o;if(!ny||(!gfx&&i%2)){o.visible=false;return}p.t+=dt;const dur=p.v?4:2.5;let u=p.t/dur;if(u>=1){p.t=0;u=0}
   o.position.set(p.ox+Math.sin(p.t*1.3+i)*.9*u,.8+u*p.h,p.oz+Math.cos(p.t*1.1+i)*.8*u);const sc=(p.v?.9:.35)+u*(p.v?3.4:1.1);o.scale.set(sc,sc,1);o.material.opacity=(1-u)*(p.v?.5:.4);o.visible=true})});
 // ---------- office lobbies: lit glass doors under a canopy; commuters go in and out of them
@@ -1075,6 +1096,193 @@ N.forEach(p=>{if(p.nyh){p.sh=shops.find(q=>q.nm===p.nyh);ACT[p.n]='b'}if(p.nyh||
 Object.assign(ACT,{Dev:'b',Slim:'v',Gus:'b',Walter:'b'});
 {const sl=N.find(p=>p.n==='Slim'),sx=new T.Mesh(new T.CylinderGeometry(.04,.075,.7,8),M(0xd8b040,{metalness:.8,roughness:.3}));sx.position.set(.18,1.1,.3);sx.rotation.x=.5;sl.g.add(sx)}
 
+}
+
+// ===== VIETNAM: Hanoi, Ho Chi Minh City, Hoi An, Phu Quoc. Each city is built the first time you travel there. =====
+{
+const VB={hanoi:20000,hcmc:24000,hoian:28000,phuquoc:32000};
+const VC=['b',9.5,.55,0,1.1,1.1,5,0x6a4a30];
+const VNS=[
+ {c:'hanoi',id:'egg',s:1,zc:28,name:'CÀ PHÊ TRỨNG · EGG COFFEE',cols:[0xe8b020,0x3a1f10],host:'Linh',role:'egg coffee maker',cl:0xb04a2a,
+  hi:'Xin chào! Sit, sit. Egg coffee? It tastes like tiramisu that woke up early.',rec:'Cà phê trứng, hot, in a little bowl of warm water. We whisk the egg for ten minutes. Slowly.',tour:'Tiny stools, tiny tables, big opinions. My grandfather invented this recipe when the milk ran out.',
+  dec:[VC,['b',9.5,1.3,1.5,.4,.4,.5,0xb8bcc4],['c',9.5,1.25,-1.5,.12,.2,0xf4efe4],['r',13.3,1.6,0,7],['t',4,0,-3.2],['t',4,0,3.2],['t',7,0,-3.5]]},
+ {c:'hanoi',id:'pho',s:-1,zc:-30,name:'PHỞ GIA TRUYỀN · BEEF NOODLE SOUP',cols:[0xc8302a,0xf4efe4],host:'Bà Hoa',role:'pho cook',cl:0x6a5a4a,
+  hi:'Ăn phở không? Come in, the broth has been going since four this morning.',rec:'Phở bò, rare beef, a little lime. Hoisin is for tourists. I am joking. Mostly.',tour:'The bones simmer all night. Star anise, ginger, charred onion. That is the secret, and I just told you.',
+  dec:[VC,['c',11.5,1.4,-2,.5,.5,0xc8ccd0],['b',9.5,1.3,2,.5,.3,.5,0xf4efe4],['r',13.3,1.5,0,7],['t',4,0,-3],['t',4,0,3],['t',7,0,0]]},
+ {c:'hcmc',id:'cafe',s:-1,zc:34,name:'CÀ PHÊ SỮA ĐÁ · SAIGON COFFEE',cols:[0x2a6a4a,0xf4efe4],host:'Phong',role:'barista',cl:0x2a5a8a,
+  hi:'Chào bạn! Iced coffee with condensed milk? Strong enough to beat the traffic.',rec:'Cà phê sữa đá. Wait for the drip, it is meditation with caffeine.',tour:'Phin filters, condensed milk, and a fan that has been spinning since the nineties.',
+  dec:[VC,['b',9.5,1.3,1.8,.5,.4,.5,0xb8bcc4],['c',9.5,1.25,-1.5,.12,.2,0xf4efe4],['r',13.3,1.6,0,7],['t',4,0,-3],['t',4,0,3],['t',7,0,-3.4]]},
+ {c:'hcmc',id:'banhmi',s:1,zc:-24,name:'BÁNH MÌ SÀI GÒN',cols:[0xe8a020,0x6a2a1a],host:'Cô Mai',role:'banh mi baker',cl:0xc8a040,
+  hi:'Bánh mì! Crispy outside, soft inside. Pâté, pickles, chili, cilantro. Everything?',rec:'The special, with everything. Say "không cay" if you are afraid of chili. Nobody will judge. A little.',tour:'French bread, Vietnamese heart. The pickles are carrot and daikon, and the pâté is my secret.',
+  dec:[VC,['b',9.5,1.3,0,.9,.4,.5,0xd8c090],['r',13.3,1.5,0,7],['t',4,0,-3],['t',5,0,3.4]]},
+ {c:'hoian',id:'tailor',s:1,zc:26,name:'TIỆM MAY · TAILOR',cols:[0x8a2a4a,0xf0d8a0],host:'Chị Thu',role:'tailor',cl:0x8a3a5a,
+  hi:'Xin chào! A dress by tomorrow, a suit by tonight. Choose your silk.',rec:'The jade-green silk. It catches the lantern light like nothing else.',tour:'Measure twice, cut once, finish by morning. My needle has seen three generations of sunsets.',
+  dec:[['b',9.5,.55,0,1.1,1.1,4,0x6a4a30],['r',13.3,1.2,0,7],['r',13.3,2.1,0,7],['b',6,.5,2,2,1,1.2,0x7a5a3a],['c',5,1.1,-3,.3,1.6,0xb04a6a]]},
+ {c:'hoian',id:'caolau',s:-1,zc:-34,name:'CAO LẦU · HỘI AN NOODLES',cols:[0xc8782a,0xf4efe4],host:'Ông Sáu',role:'noodle cook',cl:0x7a5a3a,
+  hi:'Cao lầu! The noodles only taste right with water from our old well.',rec:'Cao lầu with pork, greens and crispy crackers. Eat it before the crackers get sad.',tour:'Thick noodles, smoky pork, no tourist menu. My family has served it for sixty years.',
+  dec:[VC,['c',11.5,1.4,-2,.45,.5,0xc8ccd0],['r',13.3,1.5,0,7],['t',4,0,-3],['t',4,0,3]]},
+ {c:'phuquoc',id:'seafood',s:-1,zc:24,name:'QUÁN HẢI SẢN · FRESH SEAFOOD',cols:[0x1a6a9a,0xf4efe4],host:'Chú Hai',role:'seafood cook',cl:0x2a6a8a,
+  hi:'Chào! The squid was in the sea an hour ago. Pick yours and I grill it.',rec:'Grilled squid with salt, pepper and lime. Phú Quốc pepper, the best in the world.',tour:'Tanks in front, grill in the back, ocean breeze all around. You cannot get fresher unless you swim.',
+  dec:[VC,['b',6,.4,-3,1.2,.8,1.4,0x4a6a8a],['b',9.5,1.2,2,1,.5,.8,0x2a2a2a],['t',4,0,3],['t',4,0,-1],['r',13.3,1.5,0,7]]},
+ {c:'phuquoc',id:'dua',s:1,zc:-30,name:'CÀ PHÊ DỪA · COCONUT COFFEE',cols:[0x4a8a3a,0xf4efe4],host:'Út',role:'coffee maker',cl:0x6a8a4a,
+  hi:'Hello! Coconut coffee, cold, with a little slushy on top. Very Phú Quốc.',rec:'Coconut coffee, no sugar, you will not need it. Then walk to the pier at sunset.',tour:'Hammocks in the back, fans overhead, and the sea ten steps away. I never leave.',
+  dec:[VC,['c',9.5,1.25,-1.5,.14,.2,0xf4efe4],['c',9.5,1.25,.6,.14,.2,0xe8d8a8],['r',13.3,1.6,0,7],['t',4,0,-3],['t',4,0,3],['t',7,0,0]]}
+];
+// neighbours: [city, name, role, x, z, colours, repeat line, intro, question 1, answer 1, question 2, answer 2]
+const NB=(c,n,r,x,z,cl,ag,a,q1,b,q2,c2)=>({c,n,r,p:[x,z],cl,again:ag,d:{a:{s:a,o:[[q1,'b'],[q2,'c']]},b:{s:b,o:[['Thank you.','end']]},c:{s:c2,o:[['Ha, good to know.','end']]}}});
+const VNN=[
+ NB('hanoi','Minh','motorbike taxi driver',9.6,6,[0xc08a60,0x3a5a3a,0x2a2a35,0x1a1210],'Xe ôm, anywhere you like.','Xe ôm! Motorbike taxi, very cheap, only slightly terrifying. Where to?','Is it safe?','Safe like a river is safe. You just keep moving with it.','Best street food?','Bún chả at lunch, phở at dawn, egg coffee after. In that order.'),
+ NB('hanoi','Cô Lan','fruit seller',-9.6,14,[0xd8a880,0xb04a6a,0x4a3a2a,0x2a1a10],'Mango today, always mango.','Mua trái cây không? Mango, dragon fruit, lychee. Sweet like my grandson.','Which one is best?','Mango today. The dragon fruit is pretty but a little shy.','How heavy is the pole?','Heavier than my mother-in-law. And I carry it all day.'),
+ NB('hanoi','Chú Tư','tea stall owner',9.6,-48,[0xc09070,0x6a6a5a,0x3a3a3a,0x6a6a6a],'Trà đá, one thousand dong.','Trà đá! Iced tea, one thousand dong. Sit on the little stool and watch the world.','Why the tiny stools?','So we are all the same height. Also they stack nicely.','Any news?','They say the lake is beautiful tonight. Everyone who goes comes back smiling.'),
+ NB('hanoi','Bình','kid counting motorbikes',-9.6,-6,[0xc89068,0xe05a3a,0x3a5a9a,0x1a1210],'Four hundred and thirteen!','Shh! I am counting motorbikes. Four hundred and twelve so far.','Who is winning?','The red ones. Always the red ones.','Do you ever lose count?','Only when the honking gets loud. So, always.'),
+ NB('hanoi','Sophie','backpacker',9.2,-96,[0xf0c8a0,0x4a8a6a,0x6a5a4a,0xc89a50],'I made it across. Alive.','Excuse me, how do I cross this street? I have been standing here for ten minutes.','Walk slowly and never stop.','Really? Okay… deep breath… and the bikes just flow around her. Incredible.','Follow a local.','Good idea. That grandmother looks fearless.'),
+ NB('hcmc','Tâm','delivery rider',-9.6,8,[0xc08a60,0x2a8a4a,0x2a2a35,0x1a1210],'Fifty deliveries and counting.','Giao hàng! Fifty deliveries before noon. Please do not stand in the road.','Is the traffic always like this?','This is a quiet day. Quiet means only a thousand bikes.','Where is the best view?','Straight ahead. The tall tower with the needle on top. Landmark 81.'),
+ NB('hcmc','Cô Ba','lottery seller',9.6,10,[0xd8a880,0xb04a3a,0x4a3a2a,0x3a2a2a],'Today might be your lucky day.','Vé số! Lottery! Today could be your lucky day, anh ơi.','Do you ever win?','Every day I sell luck. That is already a win.','What do you do with a big prize?','Buy a bigger umbrella. This sun is too strong.'),
+ NB('hcmc','Khoa','street photographer',-9.6,-60,[0xc8a070,0x3a3a4a,0x2a2a2a,0x1a1210],'Hold still, one more.','Ah, perfect light. Golden hour in Sài Gòn. May I take your photo?','Sure, go ahead.','Click! You look like someone who is about to try bánh mì. Good instinct.','What makes a good photo here?','Motorbikes at sunset. Chaos, but beautiful chaos.'),
+ NB('hcmc','Jenny','expat teacher',9.6,-70,[0xf0c8a0,0xe0a050,0x4a6a9a,0xb08a50],'Still not used to the horns.','Hi! I came for six months and stayed six years. Do not trust this city. You will never leave.','Why did you stay?','The coffee, the food, the people. And I finally learned to cross the street.','Any tips?','Walk at a steady pace. Never run, never stop, never look them in the eye.'),
+ NB('hcmc','Tí','kid with a kite',-9.6,-104,[0xc89068,0xf0c030,0x3a5a9a,0x1a1210],'My kite is higher than the tower!','Look, look! My kite is higher than the tall tower!','It really is.','Told you! My grandpa made it from paper and bamboo.','Where do you fly it?','Anywhere with wind. Mostly the rooftops. Do not tell Mom.'),
+ NB('hoian','Cô Hương','lantern maker',9.6,2,[0xd8a880,0xb04a6a,0x4a3a2a,0x2a1a10],'Tonight every lantern glows.','Đèn lồng! Silk and bamboo, made by hand. Which colour is your mood?','Red, for luck.','Red it is. Hang it by the door and the year will be kind to you.','How long does one take?','A whole day for a small one. But the glow is forever.'),
+ NB('hoian','Nam','boatman',-9.4,-176,[0xc09070,0x3a6a8a,0x3a3a3a,0x2a2a2a],'The river is calm tonight.','Boat ride? The river is calm, the lanterns are floating, and the night is young.','What do I do on the boat?','Make a wish, light a candle, set it on the water. Then try not to tell anyone.','Is it far?','Just a few minutes. But it feels like an hour, in the good way.'),
+ NB('hoian','Bà Tư','rice paper seller',9.6,-70,[0xd8a880,0x8a6a3a,0x4a3a2a,0xaaaaaa],'Fresh rice paper, still warm.','Bánh tráng! Rice paper, grilled over charcoal. Crunchy, a little smoky, very good.','What goes on it?','Egg, spring onion, a little chili. And your good mood.','Do you make it yourself?','Every morning at four. The old way. Hands, fire and patience.'),
+ NB('hoian','Emma','tourist',-9.6,-20,[0xf0c8a0,0xe08ab0,0x4a6a9a,0xc89a50],'I want to live here.','Oh my gosh, this town is unreal! Every street is a postcard.','Where are you from?','Australia. I came for two days. It has been two weeks.','Is the tailor really that good?','They measured me in five minutes and the dress was ready by morning. Magic.'),
+ NB('hoian','Bảo','kid with a lantern',-9.6,-96,[0xc89068,0xe05a3a,0x3a5a9a,0x1a1210],'Do not wake the dragon.','This is my lantern. It is a dragon fish. It glows when you smile.','It is glowing now.','See? It likes you.','Can I hold it?','Gently. It is shy, like me.'),
+ NB('phuquoc','Tú','fisherman',9.6,-120,[0xb08060,0x3a6a8a,0x3a3a3a,0x2a2a2a],'The sea gave us a good day.','Chào! Back from the sea. Squid, mackerel, and one very angry crab.','What is it like out there?','Quiet, dark, and full of stars. Then at dawn the whole sky turns orange.','Where do I eat the freshest fish?','At the grill by the road. The cook is my cousin. Tell him I sent you.'),
+ NB('phuquoc','Cô Liên','pearl seller',-9.6,-4,[0xd8a880,0xf0e0c8,0x4a6a8a,0x2a1a10],'A pearl for every smile.','Ngọc trai! Pearls from our own farm. Each one took three years to grow.','Why so long?','The oyster is patient. We try to be.','Which one would you pick?','The little pink one. It looks like this sunset.'),
+ NB('phuquoc','Đức','scooter rental',9.6,12,[0xc08a60,0xe08a2a,0x2a2a35,0x1a1210],'Ride, explore, come back before dark.','Xe máy! Rent a scooter and see the whole island. Beaches, pepper farms, waterfalls.','Is it easy to drive?','Easy. Slow down for chickens. Always slow down for chickens.','Where should I go first?','The pier at sunset. Everyone says it. Everyone is right.'),
+ NB('phuquoc','Anna','tourist',-9.6,-70,[0xf0c8a0,0x6aa0c8,0xe8e0d0,0xd8b060],'I never want to go home.','Hi! Is the water always this blue? I keep checking my phone because I think it is a filter.','No filter, I promise.','Unreal. I am going swimming. Right now. Hold my bag.','Any tips?','Eat the grilled squid, drink the coconut coffee and watch the sunset from the pier.'),
+ NB('phuquoc','Na','kid with a shell',9.6,-82,[0xc89068,0xf08a3a,0x3a8a9a,0x1a1210],'This shell is magic.','Shh, listen. If you hold the shell to your ear you can hear the whole sea.','I can hear it!','Told you. It also tells me where the crabs are.','Can I keep it?','No, but I will let you hold it again.')
+];
+// animals: [city, type, x, z]
+const VAN=[['hanoi','cat',-10.3,-26],['hanoi','dog',10.4,40],['hcmc','dog',10.2,-8],['hcmc','cat',-10.2,40],['hoian','cat',10.2,-10],['hoian','cat',-10.2,-60],['phuquoc','dog',10.2,-50],['phuquoc','dog',-10.2,30]];
+const CFG={
+ hanoi:{pal:['#e8c060','#d99a4a','#8aaa70','#d8806a','#e8d8a8','#b0b8c8'],shut:['#2f5a4a','#4a6a3a','#6a3a2a'],H:[9.5,10.8,11.9],W:[4.4,6.2],bikes:14,cars:2,park:22,food:12,lant:70,lc:['#d02a2a','#e8a020'],poles:1,tree:'plane',trees:7},
+ hcmc:{pal:['#d8cfb8','#c9b890','#9aa8b8','#d89a7a','#f0e8d8','#a8b8a0'],shut:['#3a4a5a','#5a4a3a','#2f5a4a'],H:[9.5,11,11.9],W:[5,7.5],bikes:22,cars:4,park:14,food:6,lant:20,lc:['#d02a2a'],poles:1,tree:'plane',trees:9,tall:1},
+ hoian:{pal:['#e8b840','#e0a830','#f0c860','#d8a040'],shut:['#3a7a6a','#2a5a8a','#6a3a2a'],H:[7.8,8.6,9.4],W:[5.6,7.4],bikes:4,cars:0,park:6,food:6,lant:420,lc:['#e03030','#f0a020','#e060a0','#40a0e0','#f0d030','#70c050'],poles:0,tree:'plane',trees:6,roof:1},
+ phuquoc:{pal:['#f0e0c0','#8ac8d8','#e8a888','#a8d8a8','#f4d890'],shut:['#2a6a8a','#3a8a5a','#8a4a2a'],H:[5.8,7.5,9],W:[5.4,7.2],bikes:8,cars:1,park:12,food:8,lant:40,lc:['#f0a020','#e8d030'],poles:1,tree:'palm',trees:10}
+};
+const pk=a=>a[(rnd()*a.length)|0],hx=c=>'#'+c.toString(16).padStart(6,'0');
+const WATER=(c,e)=>new T.MeshStandardMaterial({color:c,roughness:.12,metalness:.4,transparent:true,opacity:.93,emissive:e||0x082030});
+const FLAG=ct(cv(128,86,g=>{g.fillStyle='#da251d';g.fillRect(0,0,128,86);g.fillStyle='#ffde00';g.beginPath();for(let i=0;i<10;i++){const r=i%2?9:22,a=-Math.PI/2+i*Math.PI/5;g[i?'lineTo':'moveTo'](64+Math.cos(a)*r,43+Math.sin(a)*r)}g.closePath();g.fill()}));
+const roofM=M(0x4a4a4e,{roughness:1}),woodM=M(0x6a4a30,{roughness:.8}),tileM=M(0xb05a30,{roughness:.9}),stoneM=M(0xb8b0a0,{roughness:.9}),redM=M(0xb02a20,{roughness:.7}),goldM=M(0xe0b040,{roughness:.4,metalness:.5});
+const SIGNS=['QUÁN ĂN','TẠP HOÁ','CÀ PHÊ','MAY ÁO','HOA TƯƠI','SỬA XE','BÚN CHẢ','NƯỚC MÍA','TRÀ SỮA','HIỆU SÁCH'];
+// ---- facade tile 6 m wide x 11.9 m tall (shop floor at the bottom, three floors above); colour map + emissive map
+const facTile=(base,shut)=>{const W=256,H=512,g0=H-136,fh=(g0-16)/3,L=[];for(let i=0;i<6;i++)L.push(rnd()<.55);const gk=pk(['#c8302a','#2a6a4a','#e8a020','#3a5a9a','#8a2a6a']),sg=pk(SIGNS),
+ draw=em=>cv(W,H,g=>{let li=0;if(em){g.fillStyle='#000';g.fillRect(0,0,W,H)}else{g.fillStyle=base;g.fillRect(0,0,W,H);for(let i=0;i<500;i++){g.fillStyle='rgba(0,0,0,'+rnd()*.07+')';g.fillRect(rnd()*W,rnd()*H,2+rnd()*8,2)}}
+  [0,1,2].forEach(f=>{const y=16+f*fh;[0,1].forEach(k=>{const x=36+k*112,w=72,wy=y+16,wh=fh-46,lit=L[li++];
+   if(em){if(lit){g.fillStyle='#ffd080';g.fillRect(x+3,wy+3,w-6,wh-6)}}
+   else{g.fillStyle=lit?'#ffcf80':'#27324a';g.fillRect(x,wy,w,wh);g.fillStyle=shut;g.fillRect(x-14,wy,14,wh);g.fillRect(x+w,wy,14,wh);g.fillStyle='rgba(0,0,0,.35)';for(let q=0;q<wh;q+=6){g.fillRect(x-14,wy+q,14,1.5);g.fillRect(x+w,wy+q,14,1.5)}g.fillStyle='#f0e8d8';g.fillRect(x-16,wy-5,w+32,5);g.fillRect(x-16,wy+wh,w+32,4)}});
+   if(!em){g.fillStyle='rgba(0,0,0,.3)';g.fillRect(0,y+fh-9,W,9);if(f>0){g.fillStyle='#222';g.fillRect(0,y+fh-30,W,3);for(let x=4;x<W;x+=9)g.fillRect(x,y+fh-30,2,21)}if(rnd()<.6){g.fillStyle='#3a8a3a';for(let i=0;i<4;i++){g.beginPath();g.arc(30+rnd()*190,y+fh-14,8+rnd()*8,0,6.3);g.fill()}}if(rnd()<.35){g.fillStyle='#b8bcc2';g.fillRect(18+rnd()*180,y+fh-48,38,22)}}});
+  // shop floor
+  g.fillStyle=em?'#ffc070':'#2a1a12';g.fillRect(10,g0+30,W-20,H-g0-30);
+  if(!em){for(let i=0;i<14;i++){g.fillStyle=pk(['#c8302a','#e8a020','#3a8a4a','#e0e0d0','#3a5a9a','#d06a8a']);g.fillRect(16+i*16,g0+58+rnd()*40,12,10+rnd()*30)}}
+  g.fillStyle=gk;g.fillRect(6,g0,W-12,30);g.fillStyle=em?'#fff0b0':'#fff4d0';g.font='bold 20px Georgia';g.textAlign='center';g.fillText(sg,W/2,g0+23)});
+ return{mat:M(0xffffff,{map:ct(draw(0)),emissive:0xffffff,emissiveMap:ct(draw(1)),emissiveIntensity:.8,roughness:.9}),plain:M(new T.Color(base).multiplyScalar(.85),{roughness:1})}};
+const towerTile=(tint)=>{const n=8,W=256,L=[...Array(64)].map(()=>rnd()<.5),draw=em=>cv(W,W,g=>{const c=W/n;if(em){g.fillStyle='#000';g.fillRect(0,0,W,W)}else{g.fillStyle=tint;g.fillRect(0,0,W,W)}for(let r=0;r<n;r++)for(let k=0;k<n;k++){const i=r*n+k;if(em){if(L[i]){g.fillStyle='#ffe0a0';g.fillRect(k*c+4,r*c+5,c-8,c-10)}}else{g.fillStyle=L[i]?'#ffd890':'#1f3a58';g.fillRect(k*c+4,r*c+5,c-8,c-10);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(k*c+4,r*c+5,c-8,5)}}});
+ return M(0xffffff,{map:ct(draw(0)),emissive:0xffffff,emissiveMap:ct(draw(1)),emissiveIntensity:.8,roughness:.5,metalness:.2})};
+const fbox=(D,h,L,v0)=>{const g=new T.BoxGeometry(D,h,L),uv=g.attributes.uv;if(uv&&uv.array){const a=uv.array;for(let f=0;f<2;f++)for(let i=0;i<4;i++){const k=(f*4+i)*2;a[k]*=L/6;a[k+1]=v0+a[k+1]*h/11.9}uv.needsUpdate=true}return g};
+const tbox=(D,h,L,x,y,z,mat)=>{const g=new T.BoxGeometry(D,h,L),uv=g.attributes.uv;if(uv&&uv.array){const a=uv.array,dm=[[L,h],[L,h],[D,L],[D,L],[D,h],[D,h]];for(let f=0;f<6;f++)for(let i=0;i<4;i++){const k=(f*4+i)*2;a[k]*=dm[f][0]/20.8;a[k+1]*=dm[f][1]/22.4}uv.needsUpdate=true}const o=new T.Mesh(g,[mat,mat,roofM,roofM,mat,mat]);o.position.set(x,y,z);S.add(o);return o};
+window.buildVN=function(id){
+const cfg=CFG[id],bx=VB[id],ms=(g,m,x,y,z,sh)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);if(sh)o.castShadow=true;S.add(o);return o},bm=c=>new T.MeshBasicMaterial({color:c});
+const flat=(x,z,w,d,mat,y)=>{const o=new T.Mesh(new T.PlaneGeometry(w,d),mat);o.rotation.x=-Math.PI/2;o.position.set(x,y,z);o.receiveShadow=true;S.add(o);return o};
+const BK=new Map(),bake=(geo,mat,x,y,z,ry)=>{const g=geo.clone();if(ry)g.rotateY(ry);g.translate(x,y,z);if(!BK.has(mat))BK.set(mat,[]);BK.get(mat).push(g)};
+const occ={1:[],'-1':[]},take=(s,z,r)=>occ[s].push([z,r]),free=(s,z,r)=>occ[s].every(([a,b])=>Math.abs(a-z)>=b+r);
+const mine=VNS.filter(q=>q.c===id),npcs=VNN.filter(q=>q.c===id);
+mine.forEach(q=>take(q.s,q.zc,4.4));npcs.forEach(q=>take(q.p[0]>0?1:-1,q.p[1],1.5));
+// ---------- ground, road
+const base=id==='hoian'?M(0xb8a888,{roughness:1}):new T.MeshStandardMaterial({map:ct(cv(128,128,(g,w,h)=>{g.fillStyle='#8f8a83';g.fillRect(0,0,w,h);for(let i=0;i<400;i++){g.fillStyle='rgba(0,0,0,'+rnd()*.05+')';g.fillRect(rnd()*w,rnd()*h,2,2)}g.strokeStyle='rgba(60,55,50,.5)';g.lineWidth=2;g.strokeRect(0,0,w,h)}),300,200),roughness:1});
+flat(bx,-110,1200,800,base,0);
+if(id!=='hoian'){flat(bx,-70,14,340,M(0x2c2c30,{roughness:.95}),.02);flat(bx,-70,.3,336,new T.MeshBasicMaterial({map:ct(cv(8,64,g=>{g.fillStyle='#e8e4d8';g.fillRect(2,0,3,30)}),1,84),transparent:true}),.035)}
+// ---------- buildings
+const FAC=cfg.pal.map((p,i)=>facTile(p,cfg.shut[i%cfg.shut.length])),capM=M(0xd8ccb0),tankG=new T.CylinderGeometry(.6,.6,1.1,10),tankM=M(0x2a2a2e,{roughness:.6});
+const house=(s,zc,L,D,H,fa,y0)=>{y0=y0||0;const h=H-y0,x=bx+s*(12+D/2),m=Array(6).fill(fa.plain);m[s>0?1:0]=fa.mat;m[2]=m[3]=roofM;const b=new T.Mesh(fbox(D,h,L,y0?.27:0),m);b.position.set(x,y0+h/2,zc);b.castShadow=true;b.receiveShadow=true;S.add(b);if(!y0)C.push([x-D/2,x+D/2,zc-L/2,zc+L/2]);
+ box(.6,.3,L+.1,bx+s*11.75,H-.15,zc,capM,0,false);
+ if(cfg.roof){const a=.5,len=D/2/Math.cos(a)+.3;[-1,1].forEach(k=>{const r=new T.Mesh(new T.BoxGeometry(len,.14,L+.5),tileM);r.position.set(x+k*D/4,H+D/4*Math.tan(a),zc);r.rotation.z=-k*a;S.add(r)})}
+ else if(rnd()<.45)bake(tankG,tankM,x+(rnd()-.5)*4,H+.55,zc+(rnd()-.5)*(L-2))};
+const vnShop=q=>{const s=q.s,zc=q.zc,fx=bx+12*s,b2=bx+26*s,wm=M(0x4a3020,{roughness:.8}),lo=Math.min(fx,b2),hi=Math.max(fx,b2);
+ const fl=new T.Mesh(new T.PlaneGeometry(14,12),M(0x7a6a58,{emissive:0x3a2210}));fl.rotation.x=-Math.PI/2;fl.position.set(bx+s*19,.03,zc);S.add(fl);
+ box(.4,4,12,b2-s*.2,2,zc,wm,1);box(.4,.5,12,fx+s*.2,3.35,zc,wm,0);[-5.8,5.8].forEach(d=>{box(.4,3.4,.4,fx+s*.2,1.7,zc+d,wm,0);C.push([Math.min(fx,fx+s*.4),Math.max(fx,fx+s*.4),zc+d-.2,zc+d+.2])});
+ const aw=new T.Mesh(new T.BoxGeometry(1.8,.08,11.6),M(q.cols[0],{emissive:0x221810}));aw.position.set(fx-s*.9,3.3,zc);aw.rotation.z=s*.28;S.add(aw);
+ const sg=new T.Mesh(new T.PlaneGeometry(6.2,.8),new T.MeshBasicMaterial({map:lab(q.name,'#2a160c','#ffe9b8',400,52)}));sg.position.set(fx-s*.05,3.95,zc);sg.rotation.y=-s*Math.PI/2;S.add(sg);
+ [-3,0,3].forEach(d=>ms(new T.SphereGeometry(.22,10,10),bm(0xffd890),bx+s*19,3.1,zc+d));
+ house(s,zc,12,14,Math.max(7.8,pk(cfg.H)),pk(FAC),3.6);
+ const th=[q.host,q.role,q.cl,q.hi,q.rec,q.tour,q.dec,11.5,0],r={x0:lo,x1:hi,z0:zc-6,z1:zc+6,seen:false,n:q.name,k:99,s,zc,ox:bx,th,nm:q.id};shops.push(r);themed(r);NYL.ls.push(r)};
+[1,-1].forEach(s=>{const sh=mine.filter(q=>q.s===s).sort((a,b)=>b.zc-a.zc);let z=64;
+ const fill=zE=>{while(z>zE+.01){let w=cfg.W[0]+rnd()*(cfg.W[1]-cfg.W[0]);if(z-w-zE<3.4)w=z-zE;house(s,z-w/2,w,14,pk(cfg.H),pk(FAC),0);z-=w}};
+ sh.forEach(q=>{fill(q.zc+6);vnShop(q);z=q.zc-6});fill(-196);
+ // skyline / second row behind the street
+ const sky=cfg.tall?['#2a5a7a','#4a5a6a','#6a6a72'].map(towerTile):null;
+ for(let k=0;k<7;k++){const zc=40-k*38,w=22+rnd()*10,H=cfg.tall?40+rnd()*70:12+rnd()*8,x=bx+s*(40+rnd()*14);if(sky){tbox(w,H,w,x,H/2,zc,pk(sky));C.push([x-w/2,x+w/2,zc-w/2,zc+w/2])}else{const o=ms(new T.BoxGeometry(w,H,w),M(new T.Color(pk(cfg.pal)).multiplyScalar(.8),{roughness:1}),x,H/2,zc);C.push([x-w/2,x+w/2,zc-w/2,zc+w/2])}}});
+// ---------- poles, wires, lanterns, flags, signs
+const poleZ=[];if(cfg.poles)for(let z=56;z>-190;z-=28)poleZ.push(z);
+{const poleG=new T.CylinderGeometry(.13,.16,8.6,8),armG=new T.BoxGeometry(2.4,.12,.12),W=[],wire=(x0,y0,z0,x1,y1,z1,sag)=>{let px=x0,py=y0,pz=z0;for(let i=1;i<=6;i++){const u=i/6,x=x0+(x1-x0)*u,y=y0+(y1-y0)*u-Math.sin(u*Math.PI)*sag,z=z0+(z1-z0)*u;W.push(px,py,pz,x,y,z);px=x;py=y;pz=z}};
+ poleZ.forEach((z,i)=>{[1,-1].forEach(s=>{take(s,z,1.2);bake(poleG,M(0x3a3a3c),bx+s*8.4,4.3,z);bake(armG,M(0x3a3a3c),bx+s*8.4,7.7,z);C.push([bx+s*8.4-.2,bx+s*8.4+.2,z-.2,z+.2]);
+   for(let k=0;k<3;k++)wire(bx+s*8.4,7.4+k*.25,z,bx+s*11.8,5.5+rnd()*2.5,z+(rnd()-.5)*8,.3);
+   if(i<poleZ.length-1)for(let k=0;k<5;k++)wire(bx+s*8.4,7.4+k*.25,z,bx+s*8.4+(rnd()-.5)*.3,7.4+k*.25,poleZ[i+1],.5)});
+  for(let k=0;k<5;k++)wire(bx-8.4,7.4+k*.25,z,bx+8.4,7.4+k*.25,z,.5+rnd()*.3)});
+ if(W.length){const lg=new T.BufferGeometry();lg.setAttribute('position',new T.Float32BufferAttribute(W,3));S.add(new T.LineSegments(lg,new T.LineBasicMaterial({color:0x151518})))}}
+{const nS=Math.ceil(cfg.lant/24),n=nS*24,bu=new T.InstancedMesh(new T.SphereGeometry(.2,8,6),bm(0xffffff),n),dm=new T.Object3D();let k=0;
+ for(let j=0;j<nS;j++){const z=58-j*(246/Math.max(1,nS-1))+(nS===1?0:0),h=5.8+rnd()*.9;for(let i=0;i<24;i++){const u=i/23;dm.position.set(bx-11.5+23*u,h-Math.sin(u*Math.PI)*1.1,z);dm.scale.set(.8,1.15,.8);dm.updateMatrix();bu.setMatrixAt(k,dm.matrix);bu.setColorAt(k,new T.Color(pk(cfg.lc)));k++}}
+ bu.instanceMatrix.needsUpdate=true;if(bu.instanceColor)bu.instanceColor.needsUpdate=true;bu.frustumCulled=false;S.add(bu)}
+const flags=[],FLM=new T.MeshBasicMaterial({map:FLAG,side:T.DoubleSide});
+[[1,36],[-1,10],[1,-12],[-1,-66],[1,-110],[-1,-150]].forEach(([s,z],i)=>{const f=new T.Mesh(new T.PlaneGeometry(1.5,1),FLM);f.position.set(bx+s*11.2,6.2,z);f.rotation.y=s*.5;S.add(f);flags.push({f,ph:i,s})});
+const SG=['QUÁN ĂN','CÀ PHÊ','TẠP HOÁ','MAY ÁO','NHÀ NGHỈ','BÚN CHẢ','HOA TƯƠI','SỬA XE'];
+for(let i=0;i<12;i++){const s=i%2?1:-1,z=50-i*19+(rnd()-.5)*5;if(!free(s,z,.3)&&false)continue;const p=new T.Mesh(new T.PlaneGeometry(1.5,.5),new T.MeshBasicMaterial({map:lab(pk(SG),pk(['#c8302a','#1a5a3a','#2a3a7a','#8a2a6a']),'#fff3c0',192,64),side:T.DoubleSide}));p.position.set(bx+s*11.1,4.6+rnd()*.8,z);S.add(p)}
+// ---------- bikes (parked, moving), street food, trees
+const blkM=M(0x16161a,{roughness:.6}),wG=new T.CylinderGeometry(.28,.28,.1,12),mkW=z=>{const g=wG.clone();g.rotateZ(Math.PI/2);g.translate(0,.28,z);return g};
+const BIKE={blk:mergeG([mkW(.55),mkW(-.55),(()=>{const g=new T.BoxGeometry(.2,.1,.55);g.translate(0,.8,-.12);return g})(),(()=>{const g=new T.BoxGeometry(.55,.04,.04);g.translate(0,.98,.5);return g})(),(()=>{const g=new T.BoxGeometry(.05,.6,.05);g.translate(0,.6,.55);return g})()]),body:mergeG([(()=>{const g=new T.BoxGeometry(.24,.3,.95);g.translate(0,.55,0);return g})(),(()=>{const g=new T.BoxGeometry(.2,.04,.4);g.translate(0,.72,.42);return g})()])};
+const BC=[0xc8302a,0x2a4a8a,0xe8e0d0,0x1a1a1e,0xe8a020,0x2a6a4a].map(c=>M(c,{roughness:.5,metalness:.2}));
+let np=0,tries=0;while(np<cfg.park&&tries++<400){const s=rnd()<.5?1:-1,z=60-rnd()*250;if(!free(s,z,.9))continue;const x=bx+s*(10+rnd()*.9),ry=s*Math.PI/2+(rnd()-.5)*.5;bake(BIKE.body,pk(BC),x,0,z,ry);bake(BIKE.blk,blkM,x,0,z,ry);C.push([x-.9,x+.9,z-.3,z+.3]);take(s,z,.9);np++}
+const tblM=M(0xc8302a),stlM=[M(0x2a5aa8),M(0xc8302a)],stG=new T.CylinderGeometry(.17,.19,.28,8),tbG=new T.BoxGeometry(.55,.34,.55),bowlM=M(0xf4efe4),bowlG=new T.CylinderGeometry(.08,.05,.06,8);
+np=0;tries=0;while(np<cfg.food&&tries++<400){const s=rnd()<.5?1:-1,z=58-rnd()*245;if(!free(s,z,1.1))continue;const x=bx+s*(9.8+rnd()*.5);bake(tbG,tblM,x,.17,z);bake(bowlG,bowlM,x,.37,z);[[.55,0],[-.55,0],[0,.55],[0,-.55]].slice(0,2+((rnd()*3)|0)).forEach(([a,b],i)=>bake(stG,stlM[i%2],x+a,.14,z+b));C.push([x-.4,x+.4,z-.4,z+.4]);take(s,z,1.1);np++}
+np=0;tries=0;while(np<cfg.trees&&tries++<300){const s=rnd()<.5?1:-1,z=56-rnd()*240;if(!free(s,z,2.2))continue;treeAt(cfg.tree,bx+s*8.6,z,.95+rnd()*.25);box(1,.08,1,bx+s*8.6,.04,z,M(0x3a2e24),0,false);C.push([bx+s*8.6-.3,bx+s*8.6+.3,z-.3,z+.3]);take(s,z,2.2);np++}
+BK.forEach((arr,mat)=>{const m=new T.Mesh(mergeG(arr),mat);m.castShadow=true;S.add(m)});
+// ---------- moving traffic: motorbike swarm (they flow around you and stop when you are right in front)
+const mkBike=()=>{const g=new T.Group(),a=new T.Mesh(BIKE.body,pk(BC)),b=new T.Mesh(BIKE.blk,blkM),tor=new T.Mesh(new T.BoxGeometry(.3,.46,.2),M(pk([0x2a3a5a,0xc8302a,0x3a3a3a,0xe8e0d0,0x2a6a4a]))),hd=new T.Mesh(new T.SphereGeometry(.11,8,6),M(0xe0b090)),hl=new T.Mesh(new T.SphereGeometry(.14,10,6,0,Math.PI*2,0,Math.PI*.55),M(pk([0xe8e0d0,0x1a1a1e,0xc8302a,0x2a4a8a])));
+ tor.position.set(0,1.18,-.1);hd.position.set(0,1.55,-.06);hl.position.set(0,1.58,-.06);g.add(a,b,tor,hd,hl);if(rnd()<.35){const t2=tor.clone();t2.position.set(0,1.12,-.42);g.add(t2)}return g};
+const veh=[];for(let i=0;i<cfg.bikes+cfg.cars;i++){const isCar=i>=cfg.bikes,g=isCar?car(pk([0xe8e0d0,0x2a3a5a,0xc8302a,0x2a6a4a])):mkBike(),d=rnd()<.5?1:-1;const off=isCar?d*-3.2:(d>0?-1:1)*(1.2+rnd()*4.6);g.position.set(bx+off,0,70-rnd()*260);g.rotation.y=d<0?Math.PI:0;S.add(g);veh.push({g,d,off,v:0,v0:isCar?5:5.5+rnd()*3.5,len:isCar?4.6:1.8,ph:rnd()*6})}
+tick.push((dt,t)=>{if(curPlace!==id)return;
+ flags.forEach(q=>{q.f.rotation.y=q.s*.5+Math.sin(t*2.2+q.ph)*.28});
+ veh.forEach(c=>{const g=c.g,gz=g.position.z,obs=[P.position,...(taxi.visible?[taxi.position]:[]),...veh.filter(o=>o!==c&&o.d===c.d).map(o=>o.g.position)];
+  const stop=obs.some(o=>{const a=(o.z-gz)*c.d;return a>0&&a<(c.v>4?9:5)+c.len/2&&Math.abs(o.x-g.position.x)<(o===P.position?2.2:1.4)});
+  c.v+=((stop?0:c.v0)-c.v)*Math.min(1,dt*(stop?3:1.2));g.position.z+=c.d*c.v*dt;g.position.x=bx+c.off+Math.sin(t*.8+c.ph)*.35;if(c.d<0&&g.position.z<-205)g.position.z=80;if(c.d>0&&g.position.z>80)g.position.z=-205;
+  if(g.userData.wh)g.userData.wh.forEach(w=>w.rotation.x+=c.v*dt/.33);if(g.userData.tl)g.userData.tl.forEach(m=>m.material.emissiveIntensity=stop?2.2:.5)})});
+// ---------- the landmark at the end of the street
+const boats=[],boat=(x,z,col,ry)=>{const g=new T.Group(),hull=new T.Mesh(new T.BoxGeometry(1.3,.5,4.4),M(col,{roughness:.7})),cab=new T.Mesh(new T.BoxGeometry(1.1,.7,1.8),M(pk([0xe8e0d0,0xb04a3a,0x2a6a8a]),{roughness:.8})),lt=new T.Mesh(new T.SphereGeometry(.16,8,8),bm(0xffc060));hull.position.y=.25;cab.position.set(0,.8,.2);lt.position.set(0,1.4,.2);g.add(hull,cab,lt);if(id==='phuquoc'){[-1,1].forEach(k=>{const e=new T.Mesh(new T.CircleGeometry(.14,10),bm(0xffffff));e.position.set(k*.66,.35,1.8);e.rotation.y=k*Math.PI/2;g.add(e)})}g.position.set(x,.05,z);g.rotation.y=ry||0;S.add(g);boats.push({g,ph:rnd()*6,y:.05})};
+const post=(x,z,h)=>box(.22,h,.22,x,h/2,z,woodM,0,false);
+const LM={
+ hanoi(){flat(bx,-268,360,130,WATER(0x3f7f86,0x061c20),.05);flat(bx,-200,140,10,M(0x9a9486),.03);C.push([bx-200,bx-3.2,-205,-420],[bx+3.2,bx+200,-205,-420],[bx-3.2,bx+3.2,-276,-420]);
+  for(let i=0;i<14;i++){const t=i/13,z=-210-t*34,y=.55+Math.sin(t*Math.PI)*1.5,sg=new T.Mesh(new T.BoxGeometry(4.2,.3,3.1),redM);sg.position.set(bx,y,z);sg.rotation.x=Math.atan(Math.cos(t*Math.PI)*1.5*Math.PI/34);S.add(sg);[-1,1].forEach(k=>{const r=new T.Mesh(new T.BoxGeometry(.14,.9,3.1),redM);r.position.set(bx+k*2,y+.6,z);r.rotation.x=sg.rotation.x;S.add(r);if(i%2===0)ms(new T.BoxGeometry(.22,1.3,.22),goldM,bx+k*2,y+.7,z)})}
+  ms(new T.CylinderGeometry(15,16,1.1,20),M(0x4a7a3a,{roughness:1}),bx,.5,-262);box(10,3,7,bx,2.5,-262,M(0xd8c8a0),1);[-1,1].forEach(k=>{const r=new T.Mesh(new T.BoxGeometry(6.2,.18,8.6),M(0x8a3a24));r.position.set(bx+k*2.2,4.7,-262);r.rotation.z=-k*.5;S.add(r)});box(1.4,4,1.4,bx-5,2,-266,redM,0,false);box(1.4,4,1.4,bx+5,2,-266,redM,0,false);
+  ms(new T.CylinderGeometry(10,11,1,16),M(0x5a7a4a,{roughness:1}),bx+46,.3,-300);[[5,3,1],[4,3,4],[3,3,7]].forEach(([w,h,y])=>box(w,h,w,bx+46,y+.2,-300,M(0xb8b0a0),0,false));C.push([bx+34,bx+58,-312,-288]);C.push([bx-14,bx+14,-276,-248]);
+  for(let i=0;i<7;i++){const s=i%2?1:-1;treeAt('willow',bx+s*(16+i*6),-198-rnd()*4,1+rnd()*.3);}},
+ hcmc(){const tm=towerTile('#2a5a7a');[[34,70,0],[26,90,70],[20,100,160],[12,70,260]].forEach(([w,h,y0])=>tbox(w,h,w,bx,y0+h/2,-292,tm));ms(new T.CylinderGeometry(.3,1.2,50,8),M(0xd8d8d8),bx,355,-292);
+  [[-60,-250,26,150],[62,-262,30,190],[-95,-300,30,120],[100,-310,28,160],[-40,-340,24,210],[45,-350,26,140]].forEach(([dx,z,w,h],i)=>{tbox(w,h,w,bx+dx,h/2,z,towerTile(['#3a5a6a','#5a6a7a','#2a4a5a'][i%3]));C.push([bx+dx-w/2,bx+dx+w/2,z-w/2,z+w/2])});
+  flat(bx,-310,700,200,WATER(0x2a5a6a,0x061820),.04);flat(bx,-206,300,12,stoneM,.03);box(300,1,.2,bx,.5,-214,M(0x2a2a2e),0,false);C.push([bx-300,bx+300,-215,-420],[bx-17,bx+17,-309,-275]);
+  for(let k=-6;k<=6;k++)lampAt(bx+k*14,-211)},
+ hoian(){flat(bx,-217,260,26,WATER(0x3a6a5a,0x0a2018),.05);C.push([bx-200,bx-2.6,-206,-230],[bx+2.6,bx+200,-206,-230],[bx-200,bx+200,-232,-420]);flat(bx,-250,260,40,base,.03);
+  box(5.6,1.2,27,bx,.6,-217,stoneM,0,false);for(let z=-205;z>=-229;z+=-3){[-1,1].forEach(k=>post(bx+k*2.1,z,3.2))}[-1,1].forEach(k=>{const r=new T.Mesh(new T.BoxGeometry(3.6,.16,28.5),tileM);r.position.set(bx+k*1.45,4.4,-217);r.rotation.z=-k*.55;S.add(r)});box(.4,.5,28,bx,3.5,-217,woodM,0,false);box(5.8,3.4,3.2,bx,2.3,-217,M(0x8a3a24,{roughness:.8}),0,false);
+  for(let z=-206;z>=-228;z-=4)ms(new T.SphereGeometry(.28,8,8),bm(pk([0xe03030,0xf0a020])),bx+(z%8?1.2:-1.2),3.1,z);
+  boat(bx-9,-212,0x8a5a30,.2);boat(bx+10,-224,0x2a6a8a,-.3);boat(bx-12,-226,0xb04a3a,.1);boat(bx+13,-210,0x6a4a30,.5);boat(bx-18,-216,0x2a6a5a,-.1);
+  const cd=new T.InstancedMesh(new T.SphereGeometry(.09,6,5),bm(0xffd070),36),dm=new T.Object3D();for(let i=0;i<36;i++){dm.position.set(bx+(rnd()-.5)*40,.12,-207-rnd()*22);dm.updateMatrix();cd.setMatrixAt(i,dm.matrix)}cd.instanceMatrix.needsUpdate=true;cd.frustumCulled=false;S.add(cd)},
+ phuquoc(){flat(bx,-214,220,36,M(0xe6d3a3,{roughness:1}),.03);flat(bx,-248,260,32,WATER(0x5ad0c8,0x0a3030),.04);flat(bx,-340,600,150,WATER(0x1a6a9a,0x06182a),.045);
+  C.push([bx-200,bx+3.8,-234,-420],[bx+8.2,bx+200,-234,-420],[bx+3.8,bx+8.2,-298,-420]);
+  box(4.2,.3,72,bx+6,1.1,-262,woodM,0,false);for(let z=-228;z>=-296;z-=3.5)[-1,1].forEach(k=>post(bx+6+k*2,z,1.6));box(.12,.9,72,bx+4.1,1.7,-262,woodM,0,false);box(.12,.9,72,bx+7.9,1.7,-262,woodM,0,false);
+  box(6,.2,6,bx+6,3.4,-296,tileM,0,false);[-1,1].forEach(a=>[-1,1].forEach(b=>post(bx+6+a*2.6,-296+b*2.6,3.4)));
+  ms(new T.CylinderGeometry(6,8,3,12),M(0x6a5a4a,{roughness:1}),bx-24,.8,-250);box(3,2,3,bx-24,3.3,-250,M(0xd8c8a0),0,false);const r1=new T.Mesh(new T.ConeGeometry(2.6,1.6,4),M(0xb05a30));r1.position.set(bx-24,5.1,-250);r1.rotation.y=Math.PI/4;S.add(r1);
+  ms(new T.CylinderGeometry(1,1.3,9,12),M(0xf4f2ee),bx-28,6,-252);ms(new T.SphereGeometry(.9,10,10),new T.MeshBasicMaterial({color:0xff4a3a}),bx-28,11,-252);C.push([bx-31,bx-17,-257,-243]);
+  boat(bx+12,-246,0x2a6a9a,.1);boat(bx+14,-258,0xc8302a,-.2);boat(bx+1,-270,0x2a8a5a,.3);boat(bx+13,-272,0xe8a020,0);boat(bx-2,-284,0x6a4a9a,-.4);boat(bx+16,-286,0x2a6a9a,.2);
+  for(let i=0;i<10;i++){const s=i%2?1:-1;treeAt('palm',bx+s*(12+i*4.5),-196-rnd()*10,1+rnd()*.3)}}
+};
+LM[id]();
+// ---------- people: neighbours + shop hosts (meshes made now, like the rest of the town)
+const mkNPC=p=>{const g=person(...p.c);g.position.set(p.p[0],0,p.p[1]);g.rotation.y=p.base=(p.p[0]>bx?-1:1)*Math.PI/2;g.userData.np=p;p.g=g;const sp=new T.Sprite(new T.SpriteMaterial({map:lab(p.n,'rgba(36,19,51,.8)','#ffd27a',256,64),transparent:true,depthTest:false}));sp.scale.set(1.6,.4,1);sp.position.y=2.1;g.add(sp);S.add(g);pick.push(g);N.push(p);
+ if(/fruit|rice paper|lantern|pearl|fisher|boat/.test(p.r||'')){const hat=new T.Mesh(new T.ConeGeometry(.3,.16,16),M(0xe8d8a8,{roughness:.9}));hat.position.set(0,.26,0);g.userData.u.head.add(hat)}};
+mine.forEach(q=>{const p={n:q.host,t:1,vnh:q.id,r:q.role,p:[bx+q.s*(12+11.5),q.zc],c:[0xe8b890,q.cl,0x2a2a35,0x3a2a1a],tour:q.tour,again:'',d:{a:{s:q.hi,o:[['Show me around','#'],['Any recommendation?','b'],['Just looking, thanks.','end']]},b:{s:q.rec,o:[['Thank you.','end']]}}};mkNPC(p);p.sh=shops.find(sh=>sh.nm===q.id);ACT[p.n]='b';p.base=p.g.rotation.y=q.s>0?-Math.PI/2:Math.PI/2});
+npcs.forEach(q=>mkNPC({n:q.n,t:0,r:q.r,p:[bx+q.p[0],q.p[1]],c:q.cl,again:q.again,d:q.d}));
+VAN.filter(a=>a[0]===id).forEach(([,ty,x,z])=>addAn(ty,id,bx+x,z));
+addGB('sparrow',id,bx+8,6,4,0,5);addGB('pigeon',id,bx-8,-40,4,0,4);
+tick.push((dt,t)=>{if(curPlace!==id)return;boats.forEach(b=>{b.g.position.y=b.y+Math.sin(t*1.3+b.ph)*.06;b.g.rotation.z=Math.sin(t*1.1+b.ph)*.04})});
+};
 }
 
 // dialogue
@@ -1332,25 +1540,34 @@ tick.push((dt,t)=>{const px=P.position.x,pz=P.position.z,SPd=curPlace==='newyork
  if(hit(nx,nz)||Math.hypot(nx-px,nz-pz)<1.4){c.a+=Math.PI*(.6+rnd()*.5)*(rnd()<.5?1:-1);c.t=3+rnd()*3}else{c.x=nx;c.z=nz}
  g.position.set(c.x,0,c.z);g.rotation.y=lerpA(g.rotation.y,c.a,Math.min(1,dt*5));
  g.visible=inZ(c.x,c.z);walk(g,t*5.2*c.v*SPd+c.ph)})})}
-// ===== city selector: top-bar button, C key, modal list built from CITIES =====
-{const bd=$('#cities'),list=$('#cl'),cx=$('#cx'),cards=[];let open=false,downOnBack=false,lastCity=null;
- CITY_ORDER.forEach(id=>{const c=CITIES[id],b=document.createElement('button');b.type='button';b.className='cc';b.dataset.city=id;
-  const sw=document.createElement('span'),tx2=document.createElement('span'),n=document.createElement('b'),sm=document.createElement('small');
-  sw.className='sw';sw.textContent=c.icon||'📍';sw.style.background='radial-gradient(circle at 30% 25%,#ffffff55,transparent 55%),'+(c.color||'#ffd27a');
-  n.textContent=c.name;tx2.append(n,sm);b.append(sw,tx2);b.onclick=()=>pick(id);list.appendChild(b);cards.push(b)});
+// ===== city selector: top-bar button, C key, modal list built from CITIES; a country (Vietnam) opens a second list of its cities =====
+{const bd=$('#cities'),list=$('#cl'),cx=$('#cx'),cb=$('#cb'),ttl=$('#ct'),sub=$('#cs');let cards=[],view=null,open=false,downOnBack=false,lastCity=null;
+ const COUNTRY={Vietnam:{icon:'🌏',color:'#da251d',blurb:'Hanoi, Ho Chi Minh City, Hoi An and Phu Quoc'}};
+ const card=(icon,color,name,fn,attr)=>{const b=document.createElement('button');b.type='button';b.className='cc';Object.keys(attr).forEach(k=>b.dataset[k]=attr[k]);
+  const sw=document.createElement('span'),t2=document.createElement('span'),n=document.createElement('b'),sm=document.createElement('small');
+  sw.className='sw';sw.textContent=icon||'📍';sw.style.background='radial-gradient(circle at 30% 25%,#ffffff55,transparent 55%),'+(color||'#ffd27a');
+  n.textContent=name;t2.append(n,sm);b.append(sw,t2);b.onclick=fn;list.appendChild(b);cards.push(b)};
+ const addCity=id=>{const c=CITIES[id];card(c.icon,c.color,c.name,()=>pick(id),{city:id})},
+  addCountry=n=>{const k=COUNTRY[n];card(k.icon,k.color,n,()=>{view=n;render();(cards.find(b=>b.classList.contains('here'))||cards[0]).focus({preventScroll:true})},{country:n})};
+ function render(){list.textContent='';cards=[];cb.hidden=!view;
+  if(view){ttl.textContent=COUNTRY[view].icon+' '+view;sub.textContent='Pick a city in '+view+'.';CITY_ORDER.filter(id=>CITIES[id].country===view).forEach(addCity)}
+  else{ttl.textContent='Where to?';sub.textContent='Pick a city to travel there.';const seen={};CITY_ORDER.forEach(id=>{const c=CITIES[id];if(c.country){if(!seen[c.country]){seen[c.country]=1;addCountry(c.country)}}else addCity(id)})}
+  cityUI()}
  function cityUI(){const c=CITIES[curPlace]||CITIES[HUD_HOME];$('#hc').textContent=(c.icon||'📍')+' '+c.name;$('#hud').classList.toggle('away',hudCity()!==c.id);hud();
-  cards.forEach(b=>{const id=b.dataset.city,h=id===c.id;b.classList.toggle('here',h);if(h)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');b.querySelector('small').textContent=h?'You are here':CITIES[id].blurb})}
- function openCities(){if(open||!started||ride)return false;if(cur)closeD();tgt=null;pend=null;for(const k in keys)keys[k]=0;cityUI();open=true;bd.classList.add('on');bd.setAttribute('aria-hidden','false');(cards.find(b=>b.classList.contains('here'))||cards[0]).focus({preventScroll:true});return true}
+  cards.forEach(b=>{const id=b.dataset.city,h=id?id===c.id:c.country===b.dataset.country;b.classList.toggle('here',h);if(h)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');b.querySelector('small').textContent=h?(id?'You are here':'You are here · '+c.name):(id?CITIES[id].blurb:COUNTRY[b.dataset.country].blurb)})}
+ function openCities(){if(open||!started||ride)return false;if(cur)closeD();tgt=null;pend=null;for(const k in keys)keys[k]=0;view=null;render();open=true;bd.classList.add('on');bd.setAttribute('aria-hidden','false');(cards.find(b=>b.classList.contains('here'))||cards[0]).focus({preventScroll:true});return true}
  function closeCities(){if(!open)return;open=false;bd.classList.remove('on');bd.setAttribute('aria-hidden','true');const a=document.activeElement;if(a&&bd.contains(a))a.blur()}
  function pick(id){const c=CITIES[id];closeCities();if(!c)return;if(id===curPlace){tt('You’re already in '+c.name+'.',2500);return}switchCity(id,undefined,'menu')}
- $('#cy').onclick=e=>{e.currentTarget.blur();open?closeCities():openCities()};cx.onclick=closeCities;
+ const back=()=>{const was=view;view=null;render();(cards.find(b=>b.dataset.country===was)||cards[0]).focus({preventScroll:true})};
+ $('#cy').onclick=e=>{e.currentTarget.blur();open?closeCities():openCities()};cx.onclick=closeCities;cb.onclick=back;
  bd.addEventListener('pointerdown',e=>{downOnBack=e.target===bd});bd.addEventListener('click',e=>{if(e.target===bd&&downOnBack)closeCities()});
  // capture phase: while the panel is open the game's own key handlers (walk, T, E, F) do not see the keys
  addEventListener('keydown',e=>{const k=e.key.toLowerCase();
   if(!open){if(k==='c'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&openCities()){e.stopPropagation();e.preventDefault()}return}
   e.stopPropagation();if(e.ctrlKey||e.metaKey||e.altKey)return;
-  if(k==='escape'||k==='c'){e.preventDefault();closeCities();return}
-  const foc=[...cards,cx],i=foc.indexOf(document.activeElement),n=cards.length,go=j=>{e.preventDefault();foc[j].focus()};
+  if(k==='c'){e.preventDefault();closeCities();return}
+  if(k==='escape'||(k==='backspace'&&view)){e.preventDefault();if(view)back();else closeCities();return}
+  const foc=[...cards,...(view?[cb]:[]),cx],i=foc.indexOf(document.activeElement),n=cards.length,go=j=>{e.preventDefault();foc[j].focus()};
   if(k==='arrowdown'||k==='arrowright')go(i<0||i>=n-1?0:i+1);else if(k==='arrowup'||k==='arrowleft')go(i<=0||i>=n?n-1:i-1);
   else if(k==='home')go(0);else if(k==='end')go(n-1);
   else if(k==='tab')go(e.shiftKey?(i<=0?foc.length-1:i-1):(i<0||i>=foc.length-1?0:i+1))},true);
