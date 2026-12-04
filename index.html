@@ -56,50 +56,55 @@ button:disabled{opacity:.6;cursor:wait}
 @media (prefers-reduced-motion:reduce){#fd,#fdt{transition:opacity .4s}}
 
 /* ---- start screen and general polish ---- */
-#intro{background:radial-gradient(ellipse at 50% 38%,#1d123040,#1d1230e8 72%),linear-gradient(#1d123088,#1d1230f2);transition:opacity .7s ease}
+:root{--sans:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;--serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif}
+#intro{font-family:var(--sans);background:radial-gradient(ellipse at 50% 45%,#120a2050,#120a20ee 80%),linear-gradient(#120a2066,#120a20f5);backdrop-filter:blur(8px);transition:opacity .8s ease}
 #intro.out{opacity:0;pointer-events:none}
-#intro .card{max-width:760px;max-height:100dvh;overflow:auto;padding:8px 6px}
-#intro .card>*{animation:introIn .8s ease both}
-#intro .card>*:nth-child(2){animation-delay:.08s}#intro .card>*:nth-child(3){animation-delay:.16s}#intro .card>*:nth-child(4){animation-delay:.24s}#intro .card>*:nth-child(5){animation-delay:.32s}#intro .card>*:nth-child(6){animation-delay:.4s}#intro .card>*:nth-child(7){animation-delay:.48s}
-@keyframes introIn{from{opacity:0;transform:translateY(14px)}}
-#intro .kicker{font:600 clamp(12px,1.8vw,15px) Georgia,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffd27acc;margin-bottom:8px}
-#intro h1{background:linear-gradient(180deg,#fff1c0,#f2b44a 70%,#e08a2a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 22px #f2a43a55);font-size:clamp(38px,8.4vw,86px);line-height:1.02}
-#intro .tag{font-size:clamp(15px,2.2vw,19px);margin:16px auto 18px;opacity:.95}
-#intro .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 20px;max-width:640px}
-#intro .chips span{background:#ffffff14;border:1px solid #ffd27a55;border-radius:99px;padding:5px 12px;font-size:clamp(12px,1.7vw,14.5px);backdrop-filter:blur(4px)}
-#intro .keys{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:640px;margin:0 auto 26px}#intro .keys div{width:116px}
-#intro .keys div{background:#ffffff0f;border:1px solid #ffffff1f;border-radius:14px;padding:10px 6px;display:grid;gap:4px;justify-items:center}
-#intro kbd{font:600 14px Georgia,serif;color:var(--g);background:#00000040;border:1px solid #ffd27a66;border-bottom-width:3px;border-radius:8px;padding:3px 9px}
-#intro .keys small{font-size:12.5px;opacity:.8}
-#go{font-size:clamp(17px,2.6vw,21px);padding:14px 34px;background:linear-gradient(#ffd98a,#f2a83a);color:#2a1608;border:0;font-weight:700;box-shadow:0 8px 30px #f2a43a66,inset 0 1px 0 #fff8;animation:introIn .8s .56s ease both,glow 2.8s 1.4s ease-in-out infinite;transition:transform .15s,box-shadow .2s}
-#go:hover:not(:disabled){transform:translateY(-2px) scale(1.03);box-shadow:0 12px 38px #f2a43a99,inset 0 1px 0 #fff8}
-#go:disabled{animation:none;opacity:.75;box-shadow:none}
-#go:disabled::before{content:'';display:inline-block;width:14px;height:14px;margin-right:10px;vertical-align:-2px;border:2px solid #2a160855;border-top-color:#2a1608;border-radius:50%;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes glow{50%{box-shadow:0 8px 44px #f2a43acc,inset 0 1px 0 #fff8}}
-#intro .hint{margin-top:16px;font-size:13.5px;opacity:.7}
-button{transition:background .15s,transform .1s,box-shadow .15s,border-color .15s}
-button:hover:not(:disabled){background:#ffffff26}button:active:not(:disabled){transform:scale(.97)}
+#intro .card{max-width:800px;max-height:100dvh;overflow:auto;padding:12px 8px}
+#intro .card>*{animation:introIn 1s ease both}
+#intro .card>*:nth-child(2){animation-delay:.1s}#intro .card>*:nth-child(3){animation-delay:.2s}#intro .card>*:nth-child(4){animation-delay:.3s}#intro .card>*:nth-child(5){animation-delay:.4s}#intro .card>*:nth-child(6){animation-delay:.5s}#intro .card>*:nth-child(7){animation-delay:.6s}
+@keyframes introIn{from{opacity:0;transform:translateY(10px)}}
+#intro .kicker{font:500 12px var(--sans);letter-spacing:.38em;text-transform:uppercase;color:#d8c8a0;opacity:.85;margin-bottom:20px}
+#intro h1{font:400 clamp(34px,6.6vw,70px)/1.05 var(--serif);letter-spacing:.015em;color:#f6efe0;margin:0}
+#intro .rule{width:56px;height:1px;background:#d8b46a;margin:28px auto}
+#intro .tag{font:300 clamp(15px,1.9vw,18px)/1.75 var(--sans);color:#e8e0d0;opacity:.88;max-width:30em;margin:0 auto 28px}
+#intro .lands{font:500 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#cfc2a6;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:0 auto 34px;max-width:780px}
+#intro .lands i{width:3px;height:3px;border-radius:50%;background:#d8b46a;align-self:center;opacity:.7}
+#intro .keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:600px;margin:0 auto 42px;border-top:1px solid #ffffff1c}
+#intro .keys div{padding:15px 6px;border-bottom:1px solid #ffffff12;display:grid;gap:5px;text-align:center}
+#intro dt{font:600 12.5px var(--sans);letter-spacing:.14em;color:#f0e4c4}
+#intro dd{margin:0;font:400 12px var(--sans);color:#cfc6b4;opacity:.8}
+#go{font:600 13px var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:17px 46px;border-radius:3px;border:1px solid #e8c47a;background:#e8c47a;color:#1a1020;box-shadow:none;animation:introIn 1s .7s ease both;transition:background .25s,color .25s}
+#go:hover:not(:disabled){background:transparent;color:#f1d79a}
+#go:disabled{background:transparent;color:#d8c8a0;border-color:#ffffff30;animation:none;opacity:1;cursor:wait}
+#go:disabled::before{content:'';display:inline-block;width:11px;height:11px;margin-right:12px;vertical-align:-1px;border:1.5px solid #ffffff33;border-top-color:#e8c47a;border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#intro .hint{margin-top:24px;font:400 12px var(--sans);letter-spacing:.14em;color:#cfc2a6;opacity:.6}
+button{font-family:var(--sans);border-radius:10px;border-color:#ffffff30;background:#ffffff0d;transition:background .15s,transform .1s,border-color .15s}
+button:hover:not(:disabled){background:#ffffff1c;border-color:#ffffff55}button:active:not(:disabled){transform:scale(.98)}
 button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
-#bar button,#hud span{backdrop-filter:blur(6px);box-shadow:0 2px 10px #0004}
+#bar button{background:#140c22b8;font-size:13px;letter-spacing:.02em;padding:7px 13px;backdrop-filter:blur(8px)}
+#bar button kbd{font:600 10.5px var(--sans);opacity:.65;margin-left:7px;border:1px solid #ffffff4d;border-radius:4px;padding:0 4px}
+#hud span{font-family:var(--sans);font-size:13px;letter-spacing:.02em;background:#140c22b8;border:1px solid #ffffff22;border-radius:10px;backdrop-filter:blur(8px)}
 #cp{box-shadow:0 20px 60px #0008}
-@media (max-width:520px){#intro .keys{gap:6px}#intro .keys div{width:calc(25% - 5px);padding:8px 2px}#intro kbd{font-size:12px;padding:2px 6px}#intro .keys small{font-size:11px}}
+@media (max-width:520px){#intro .keys dt{font-size:11px;letter-spacing:.08em}#intro .lands{letter-spacing:.14em;font-size:10.5px}}
 @media (prefers-reduced-motion:reduce){#intro .card>*,#go{animation:none}}
 </style></head>
 <body>
 <canvas id="c"></canvas>
 <div id="hud"><span id="hc">🗼 Paris</span><span id="hn">Neighbours 0/11</span><span id="hp">Shops 0/7</span><span id="hpet">Pets 0</span></div>
-<div id="bar"><button id="snd">Music off</button><button id="tx">🚕 Taxi (T)</button><button id="cy" aria-haspopup="dialog">🌍 Cities (C)</button><button id="fx">Graphics: High</button></div><div id="fd"><div id="fdt"></div><div id="fdb"><i id="fdi"></i></div></div><div id="tt"></div><div id="pr"></div>
+<div id="bar"><button id="snd">Music off</button><button id="tx">Taxi<kbd>T</kbd></button><button id="cy" aria-haspopup="dialog">Travel<kbd>C</kbd></button><button id="fx">Graphics: High</button></div><div id="fd"><div id="fdt"></div><div id="fdb"><i id="fdi"></i></div></div><div id="tt"></div><div id="pr"></div>
 <div id="dlg"><div id="who"></div><div id="say"></div><div id="opts"></div></div>
 <button id="skip" type="button">Skip ride ⏭</button>
 <div id="cities" aria-hidden="true"><div id="cp" role="dialog" aria-modal="true" aria-labelledby="ct"><h2 id="ct">Where to?</h2><p id="cs">Pick a country, then a city.</p><button id="cb" type="button" hidden>← All countries</button><button id="cx" type="button" aria-label="Close">✕</button><div id="cl"></div><p id="ck">↑ ↓ ← → to browse · Enter to go · C or Esc to close</p></div></div>
 <div id="intro" class="ov"><div class="card">
 <div class="kicker">A calm world tour on foot</div>
 <h1>European Wanderer</h1>
-<p class="tag">Stroll through golden-hour streets in seven countries. Step into cafés and shops, chat with the locals, pet the cats and dogs, and hop in a taxi to somewhere new.</p>
-<div class="chips"><span>🥐 France</span><span>🍝 Italy</span><span>🫒 Greece</span><span>☂️ United Kingdom</span><span>🌎 United States</span><span>🌏 Vietnam</span><span>🛺 India</span></div>
-<div class="keys"><div><kbd>W A S D</kbd><small>walk</small></div><div><kbd>Shift</kbd><small>run</small></div><div><kbd>Drag</kbd><small>look around</small></div><div><kbd>E</kbd><small>talk</small></div><div><kbd>F</kbd><small>pet</small></div><div><kbd>T</kbd><small>taxi</small></div><div><kbd>C</kbd><small>travel</small></div><div><kbd>Tap</kbd><small>ground or person</small></div></div>
+<div class="rule"></div>
+<p class="tag">Walk golden-hour streets from Paris to Hanoi to Mumbai. Step into cafés, meet the locals, and take a taxi to somewhere new.</p>
+<div class="lands">France<i></i>Italy<i></i>Greece<i></i>United Kingdom<i></i>United States<i></i>Vietnam<i></i>India</div>
+<dl class="keys"><div><dt>W A S D</dt><dd>Walk</dd></div><div><dt>Shift</dt><dd>Run</dd></div><div><dt>Drag</dt><dd>Look around</dd></div><div><dt>Tap</dt><dd>Move or talk</dd></div><div><dt>E</dt><dd>Talk</dd></div><div><dt>F</dt><dd>Pet</dd></div><div><dt>T</dt><dd>Taxi</dd></div><div><dt>C</dt><dd>Travel</dd></div></dl>
 <button class="big" id="go">Start walking</button>
-<div class="hint">🎵 Best with sound on</div>
+<div class="hint">Best with sound on</div>
 </div></div>
 <div id="end" class="ov"><div><h1 id="et">Golden hour</h1>
 <p id="ep">You’ve met everyone, and the tower is glowing in front of you. A very good evening.</p>
@@ -688,7 +693,7 @@ defCity({id:'mumbai',country:'India',name:'Mumbai',icon:'🌇',color:'#f2b813',b
 function checkRoutes(){CITY_ORDER.forEach(id=>{const c=CITIES[id];if(c.routes.map(r=>r.kind).join()!=='centre,cafe,scenic')console.error('city '+id+' needs exactly 3 routes: centre, cafe, scenic');c.routes.forEach(r=>{if([r.spawn.x,...(r.path||[]).map(q=>q[0])].some(x=>placeOf(x)!==id))console.error('route '+id+'/'+r.id+' leaves its own city')})})}
 function placeOf(x){for(const id of PLACE_ORDER)if(CITIES[id].owns(x))return id;return 'paris'}
 // taxi menu for the city the player is in: its 3 routes, then 'Go to another city…' (opens the city selector)
-function taxiMenu(){const c=CITIES[curPlace]||CITIES[HUD_HOME],ic={centre:'📍 ',cafe:'☕ ',scenic:'🎞️ '},d={a:{s:'Bonsoir! Hop in. Where to in '+c.name+'?',o:[...c.routes.map(r=>[(ic[r.kind]||'')+r.label,r.id]),['🌍 Go to another city…','~cities'],['Nowhere, thanks','end']]}};
+function taxiMenu(){const c=CITIES[curPlace]||CITIES[HUD_HOME],ic={},d={a:{s:'Bonsoir! Hop in. Where to in '+c.name+'?',o:[...c.routes.map(r=>[(ic[r.kind]||'')+r.label,r.id]),['Go to another city…','~cities'],['Nowhere, thanks','end']]}};
  c.routes.forEach(r=>d[r.id]={s:r.line,o:[['Let’s go','@'+c.id+':'+r.id],['Back','a']]});return d}
 let ride=0;
 // ---- travel screen: iris closes over the old city, a progress bar fills while the new one is prepared, the iris opens on the new city
@@ -705,7 +710,7 @@ function warmCity(c,cb){let fin=0;const end=()=>{if(fin)return;fin=1;try{R.rende
  requestAnimationFrame(step)}
 function switchCity(id,routeId,via){const c=CITIES[id];if(!c){console.warn('switchCity: unknown city',id);return}if(ride)return;ride=1;started=false;
  const rt=routeId?c.routes.find(r=>r.id===routeId):null;if(routeId&&!rt)console.warn('switchCity: unknown route',routeId,'in',id);
- fdShow(via==='menu'?c.icon+' Travelling to '+c.name+'…':rt?(rt.path?'🚕 Sit back for the scenic ride…':'🚕 Off to '+rt.label+'…'):'🚕 Travelling to '+c.name+'…');
+ fdShow(via==='menu'?'Travelling to '+c.name+'…':rt?(rt.path?'Sit back for the scenic ride…':'Heading to '+rt.label+'…'):'Travelling to '+c.name+'…');
  tt(via==='menu'?'Travelling to '+c.name+'…':rt?(rt.path?'Henri: sit back and enjoy the ride…':'Henri drives you to '+rt.label+'…'):'Henri drives you through the evening…',3400);
  let done=0;
  const arrive=()=>{if(done)return;done=1;clearTimeout(wd);
@@ -727,7 +732,7 @@ function startScenic(c,rt){const pm=pathMaker(rt.path),a=pm.at(0);
  RIDE={c,rt,pm,s:0,len:pm.len,speed:rt.speed||9,t:0,hs:a.h,talk:0,done:0,say:(rt.say||[]).map(q=>({at:q[0],t:q[1],d:0}))};
  tx.s=0;tx.t=0;taxi.visible=true;taxi.position.set(a.x,0,a.z);taxi.rotation.y=a.h;P.visible=false;P.position.set(a.x,0,a.z);tgt=null;pend=null;
  $('#skip').classList.add('on');fdHide()}
-function endRide(){const R0=RIDE;if(!R0||R0.done)return;R0.done=1;$('#skip').classList.remove('on');const f=$('#fd');fdShow('🚕 Arriving…');
+function endRide(){const R0=RIDE;if(!R0||R0.done)return;R0.done=1;$('#skip').classList.remove('on');const f=$('#fd');fdShow('Arriving…');
  setTimeout(()=>{const rt=R0.rt,sp=rt.spawn;RIDE=null;P.visible=true;P.position.set(sp.x,0,sp.z);P.rotation.y=sp.heading;cy=sp.heading;tgt=null;pend=null;
   cam.position.set(sp.x-Math.sin(cy)*7,4,sp.z-Math.cos(cy)*7);taxi.visible=false;tx.s=0;tx.t=0;
   fdHide();started=true;ride=0;tt('You have arrived: '+(rt.arrive||R0.c.arrive),5000)},900)}
@@ -1630,7 +1635,7 @@ tick.push((dt,t)=>{const px=P.position.x,pz=P.position.z,SPd=curPlace==='newyork
   if(view){ttl.textContent=COUNTRY[view].icon+' '+view;sub.textContent='Pick a city in '+view+'.';CITY_ORDER.filter(id=>CITIES[id].country===view).forEach(addCity)}
   else{ttl.textContent='Where to?';sub.textContent='Pick a country, then a city.';const seen={};CITY_ORDER.forEach(id=>{const c=CITIES[id];if(c.country){if(!seen[c.country]){seen[c.country]=1;addCountry(c.country)}}else addCity(id)})}
   cityUI()}
- function cityUI(){const c=CITIES[curPlace]||CITIES[HUD_HOME];$('#hc').textContent=(c.icon||'📍')+' '+c.name;$('#hud').classList.toggle('away',hudCity()!==c.id);hud();
+ function cityUI(){const c=CITIES[curPlace]||CITIES[HUD_HOME];$('#hc').textContent=c.name;$('#hud').classList.toggle('away',hudCity()!==c.id);hud();
   cards.forEach(b=>{const id=b.dataset.city,h=id?id===c.id:c.country===b.dataset.country;b.classList.toggle('here',h);if(h)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');b.querySelector('small').textContent=h?(id?'You are here':'You are here · '+c.name):(id?CITIES[id].blurb:COUNTRY[b.dataset.country].blurb)})}
  function openCities(){if(open||!started||ride)return false;if(cur)closeD();tgt=null;pend=null;for(const k in keys)keys[k]=0;view=null;render();open=true;bd.classList.add('on');bd.setAttribute('aria-hidden','false');(cards.find(b=>b.classList.contains('here'))||cards[0]).focus({preventScroll:true});return true}
  function closeCities(){if(!open)return;open=false;bd.classList.remove('on');bd.setAttribute('aria-hidden','true');const a=document.activeElement;if(a&&bd.contains(a))a.blur()}

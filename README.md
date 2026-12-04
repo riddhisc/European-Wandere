@@ -16,9 +16,9 @@ Rome, Santorini, London or New York, by taxi or straight from the city list.
 - **Drag** to look around
 - **Click / tap** the ground to walk there, or a person / animal to go to them
 - **E** talk to someone nearby, **F** pet a nearby cat or dog
-- **C** (or the **🌍 Cities** button) opens the travel list. It shows countries first (France, Italy, Greece, United Kingdom, United States, Vietnam, India); pick one to see its cities, for example Vietnam shows Hanoi, Ho Chi Minh City, Hoi An and Phu Quoc. Pick a city to travel there at once, no taxi
+- **C** (or the **Travel** button) opens the travel list. It shows countries first (France, Italy, Greece, United Kingdom, United States, Vietnam, India); pick one to see its cities, for example Vietnam shows Hanoi, Ho Chi Minh City, Hoi An and Phu Quoc. Pick a city to travel there at once, no taxi
   needed. **Esc**, **C**, the ✕ or a tap outside closes it. Arrow keys / Tab and Enter work too.
-- **T** (or the **🚕 Taxi** button) calls a taxi. Its menu shows only the city you are in:
+- **T** (or the **Taxi** button) calls a taxi. Its menu shows only the city you are in:
   three routes, then **Go to another city…** (opens the city list).
   - **City centre**: drive to the main street or square and get out to walk around
   - **Café / shop**: drive to a café or shop and step out at its door
