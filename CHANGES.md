@@ -54,3 +54,7 @@ Refactor only: no new cities, no new UI. All changes are in `index.html` (see `c
 
 ## Vietnam
 - New country group in the selector: Vietnam opens a second list (Hanoi, Ho Chi Minh City, Hoi An, Phu Quoc; Esc or Back returns). Each city has 2 enterable shops, 5 neighbours, 2 pets, motorbike traffic, wires and lanterns, a landmark ending, own HUD counters and 3 taxi routes. Cities are built on first visit (during the travel screen), so loading stays fast.
+
+## India and a new start screen
+- India added as a country with Mumbai (Colaba street, Irani café and vada pav shops, tuk-tuks and black-and-yellow taxis, marigold garlands, tricolour flags, the Gateway of India and the Arabian Sea at the end of the road).
+- Renamed to European Wanderer (page title, share tags, favicon, README). New start screen: animated title, country chips, key guide cards, glowing Start button with a loading spinner, slow camera turn behind it and a fade-out. Buttons and HUD chips got a glass look, hover and focus states.

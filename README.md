@@ -1,6 +1,6 @@
-# Paris Stroll — a calm 3D city-tour game
+# European Wanderer — a calm 3D world tour on foot
 
-Walk through a golden-hour Paris boulevard, step into cafés and shops, talk to the
+Walk through golden-hour streets, starting with a Paris boulevard, step into cafés and shops, talk to the
 people you meet, pet cats and dogs, and travel to Montmartre, a Provence village,
 Rome, Santorini, London or New York, by taxi or straight from the city list.
 
@@ -16,7 +16,7 @@ Rome, Santorini, London or New York, by taxi or straight from the city list.
 - **Drag** to look around
 - **Click / tap** the ground to walk there, or a person / animal to go to them
 - **E** talk to someone nearby, **F** pet a nearby cat or dog
-- **C** (or the **🌍 Cities** button) opens the travel list. It shows countries first (France, Italy, Greece, United Kingdom, United States, Vietnam); pick one to see its cities, for example Vietnam shows Hanoi, Ho Chi Minh City, Hoi An and Phu Quoc. Pick a city to travel there at once, no taxi
+- **C** (or the **🌍 Cities** button) opens the travel list. It shows countries first (France, Italy, Greece, United Kingdom, United States, Vietnam, India); pick one to see its cities, for example Vietnam shows Hanoi, Ho Chi Minh City, Hoi An and Phu Quoc. Pick a city to travel there at once, no taxi
   needed. **Esc**, **C**, the ✕ or a tap outside closes it. Arrow keys / Tab and Enter work too.
 - **T** (or the **🚕 Taxi** button) calls a taxi. Its menu shows only the city you are in:
   three routes, then **Go to another city…** (opens the city list).
@@ -46,6 +46,7 @@ tap menu options, tap the screen to skip a scenic ride.
 | Ho Chi Minh City | Downtown street | Saigon coffee | The boulevard to the river and Landmark 81 |
 | Hoi An | Lantern street | Silk tailor | The lantern street to the Japanese Covered Bridge |
 | Phu Quoc | Beach road | Coconut coffee | The beach road to the pier, lighthouse and sunset |
+| Mumbai | Colaba street | Irani café | Down the Colaba road to the Gateway of India and the Arabian Sea |
 | New York | Midtown street | Grind & Grain coffee | The avenue past the hot dog cart, subway steps and skyline to the Empire State Building |
 
 ## What is in it
