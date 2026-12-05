@@ -58,3 +58,6 @@ Refactor only: no new cities, no new UI. All changes are in `index.html` (see `c
 ## India and a new start screen
 - India added as a country with Mumbai (Colaba street, Irani café and vada pav shops, tuk-tuks and black-and-yellow taxis, marigold garlands, tricolour flags, the Gateway of India and the Arabian Sea at the end of the road).
 - Renamed to European Wanderer (page title, share tags, favicon, README). New start screen: animated title, country chips, key guide cards, glowing Start button with a loading spinner, slow camera turn behind it and a fade-out. Buttons and HUD chips got a glass look, hover and focus states.
+
+## Goa and Bangalore
+- India now has three cities: Mumbai, Goa (Portuguese-style pastel lane, beach shacks, white church) and Bangalore (garden-city avenue, filter coffee, Vidhana Soudha). Same shared builder, shops, neighbours, pets, routes and endings as the other cities.

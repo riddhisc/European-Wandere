@@ -25,7 +25,8 @@ Rome, Santorini, London or New York, by taxi or straight from the city list.
   - **Scenic ride**: a short guided drive along the best streets, with the driver chatting and the
     camera riding in the cab. **Esc**, **Space**, **Enter**, a tap anywhere or the **Skip ride** button
     ends it early and drops you at the end point
-- **Music** button toggles the calm background music
+- **Music** button toggles the calm background music. It plays for a couple of minutes, fades out for a while, then returns, and it pauses when the tab is hidden
+- Where it rains (London, and Mumbai in the monsoon) people put on raincoats and many carry umbrellas
 - **Graphics** button switches the post-processing glow off if it runs slowly (neon signs keep a
   soft halo either way)
 - While you travel, a "Travelling to…" screen closes in like an iris, shows a small progress bar while the new city is prepared, and opens again on the new city. It never stays longer than about 9 seconds
@@ -47,6 +48,8 @@ tap menu options, tap the screen to skip a scenic ride.
 | Hoi An | Lantern street | Silk tailor | The lantern street to the Japanese Covered Bridge |
 | Phu Quoc | Beach road | Coconut coffee | The beach road to the pier, lighthouse and sunset |
 | Mumbai | Colaba street | Irani café | Down the Colaba road to the Gateway of India and the Arabian Sea |
+| Goa | Old lane | Goan bakery | The pastel lane to the white church |
+| Bangalore | Main avenue | Filter coffee | The tree-lined avenue to the Vidhana Soudha |
 | New York | Midtown street | Grind & Grain coffee | The avenue past the hot dog cart, subway steps and skyline to the Empire State Building |
 
 ## What is in it
