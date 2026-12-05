@@ -1,8 +1,16 @@
 # European Wanderer — a calm 3D world tour on foot
 
-Walk through golden-hour streets, starting with a Paris boulevard, step into cafés and shops, talk to the
-people you meet, pet cats and dogs, and travel to Montmartre, a Provence village,
-Rome, Santorini, London or New York, by taxi or straight from the city list.
+**Play it now: https://riddhisc.github.io/European-Wandere/**
+
+Walk through golden-hour streets, step into cafés and shops, talk to the people you meet, pet the cats and
+dogs, and hop in a taxi to somewhere new. Sixteen towns in seven countries, all built from code in a single
+HTML file with three.js, no downloads or accounts:
+
+- **France**: Paris, Montmartre, a Provence village
+- **Italy**: Rome  ·  **Greece**: Santorini  ·  **United Kingdom**: London (in the rain)
+- **United States**: New York (at rush hour)
+- **Vietnam**: Hanoi, Ho Chi Minh City, Hoi An, Phu Quoc
+- **India**: Mumbai (in the monsoon), Goa, Bangalore
 
 ## How to run
 1. Unzip the folder.
